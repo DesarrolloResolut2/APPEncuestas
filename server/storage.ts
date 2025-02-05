@@ -224,6 +224,41 @@ export class MemStorage implements IStorage {
             required: true,
             options: [1, 2, 3, 4, 5],
             metadata: { trait: "C", inverted: false }
+          },
+          {
+            tipo: "rating",
+            label: "Soy alguien que tiende a ser desorganizado/a",
+            required: true,
+            options: [1, 2, 3, 4, 5],
+            metadata: { trait: "C", inverted: true }
+          },
+          {
+            tipo: "rating",
+            label: "Soy alguien que se preocupa mucho",
+            required: true,
+            options: [1, 2, 3, 4, 5],
+            metadata: { trait: "N", inverted: false }
+          },
+          {
+            tipo: "rating",
+            label: "Soy alguien que permanece tranquilo/a en situaciones tensas",
+            required: true,
+            options: [1, 2, 3, 4, 5],
+            metadata: { trait: "N", inverted: true }
+          },
+          {
+            tipo: "rating",
+            label: "Soy alguien que tiene intereses artísticos",
+            required: true,
+            options: [1, 2, 3, 4, 5],
+            metadata: { trait: "O", inverted: false }
+          },
+          {
+            tipo: "rating",
+            label: "Soy alguien que tiene pocos intereses artísticos",
+            required: true,
+            options: [1, 2, 3, 4, 5],
+            metadata: { trait: "O", inverted: true }
           }
         ]
       }

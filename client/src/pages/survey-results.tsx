@@ -82,6 +82,8 @@ export default function SurveyResults() {
   const isBFISurvey = surveyType.nombre.includes("BFI-10");
   const respuestas = survey.respuestas as Record<string, number>;
 
+  console.log('Respuestas:', respuestas); // Added for debugging
+
   return (
     <div className="space-y-6">
       <Card>
