@@ -39,7 +39,7 @@ export default function SurveyForm() {
           respondentId: parseInt(respondentId!),
           surveyTypeId: parseInt(typeId!),
           respuestas: data.respuestas,
-          estado: surveyStatus.PENDING
+          estado: surveyStatus.COMPLETED 
         }),
       });
 
@@ -48,7 +48,6 @@ export default function SurveyForm() {
           title: "Encuesta enviada",
           description: "Gracias por completar la encuesta",
         });
-        // Redirigir al mismo encuestado a la selección de encuestas
         setLocation(`/survey/${respondentId}`);
       } else {
         throw new Error("Error al enviar la encuesta");
@@ -82,7 +81,7 @@ export default function SurveyForm() {
           <div key={index} className="space-y-2">
             <Label>{field.label}</Label>
             <RadioGroup
-              onValueChange={(value) => 
+              onValueChange={(value) =>
                 form.setValue(fieldName, parseInt(value))
               }
               required={field.required}
@@ -125,8 +124,8 @@ export default function SurveyForm() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             {surveyType.campos.map((field, index) => renderField(field, index))}
             <div className="flex justify-between items-center pt-4">
-              <Button 
-                type="button" 
+              <Button
+                type="button"
                 variant="outline"
                 onClick={() => setLocation(`/survey/${respondentId}`)}
               >

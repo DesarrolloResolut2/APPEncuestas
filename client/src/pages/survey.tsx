@@ -5,7 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { type SurveyType, type Survey } from "@shared/schema";
+import { type SurveyType, type Survey, type Respondent } from "@shared/schema";
+
+interface RespondentWithSurveys extends Respondent {
+  surveys: Survey[];
+}
 
 export default function Survey() {
   const { id } = useParams();
@@ -16,7 +20,7 @@ export default function Survey() {
     queryKey: ["/api/survey-types"],
   });
 
-  const { data: respondent, isLoading: isLoadingRespondent } = useQuery({
+  const { data: respondent, isLoading: isLoadingRespondent } = useQuery<RespondentWithSurveys>({
     queryKey: [`/api/respondents/${id}`],
   });
 
@@ -61,7 +65,7 @@ export default function Survey() {
           <h2 className="text-xl font-semibold mb-2">Encuestas Completadas</h2>
           {respondent?.surveys && respondent.surveys.length > 0 ? (
             <ul className="list-disc list-inside space-y-1">
-              {respondent.surveys.map((survey: Survey) => (
+              {respondent.surveys.map((survey) => (
                 <li key={survey.id} className="text-muted-foreground">
                   {surveyTypes?.find(type => type.id === survey.surveyTypeId)?.nombre} - {new Date(survey.fechaCreacion).toLocaleDateString()}
                 </li>
