@@ -12,11 +12,23 @@ export const respondents = pgTable("respondents", {
   telefono: text("telefono").notNull(),
 });
 
+// Define el esquema para los campos de la encuesta
+export const surveyFieldSchema = z.object({
+  tipo: z.enum(["text", "select", "rating", "multiple"]),
+  label: z.string(),
+  required: z.boolean(),
+  options: z.array(z.union([z.string(), z.number()])).optional(),
+  metadata: z.object({
+    trait: z.string().optional(),
+    inverted: z.boolean().optional()
+  }).optional()
+});
+
 export const surveyTypes = pgTable("survey_types", {
   id: serial("id").primaryKey(),
   nombre: text("nombre").notNull(),
   descripcion: text("descripcion").notNull(),
-  campos: jsonb("campos").notNull(),
+  campos: jsonb("campos").$type<z.infer<typeof surveyFieldSchema>[]>().notNull(),
 });
 
 export const surveys = pgTable("surveys", {
@@ -39,6 +51,7 @@ export type Survey = typeof surveys.$inferSelect;
 export type InsertSurvey = typeof surveys.$inferInsert;
 export type SurveyType = typeof surveyTypes.$inferSelect;
 export type InsertSurveyType = typeof surveyTypes.$inferInsert;
+export type SurveyField = z.infer<typeof surveyFieldSchema>;
 
 export const surveyStatus = {
   PENDING: 'pending',

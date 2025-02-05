@@ -4,13 +4,13 @@ export interface IStorage {
   // Respondents
   getRespondent(id: number): Promise<Respondent | undefined>;
   createRespondent(respondent: InsertRespondent): Promise<Respondent>;
-  
+
   // Surveys
   getSurvey(id: number): Promise<Survey | undefined>;
   createSurvey(survey: InsertSurvey): Promise<Survey>;
   updateSurvey(id: number, survey: Partial<Survey>): Promise<Survey>;
   getSurveysByRespondent(respondentId: number): Promise<Survey[]>;
-  
+
   // Survey Types
   getSurveyTypes(): Promise<SurveyType[]>;
   getSurveyType(id: number): Promise<SurveyType | undefined>;
@@ -28,7 +28,7 @@ export class MemStorage implements IStorage {
     this.surveys = new Map();
     this.surveyTypes = new Map();
     this.currentId = { respondents: 1, surveys: 1, surveyTypes: 1 };
-    
+
     // Add default survey types
     this.initializeSurveyTypes();
   }
@@ -36,25 +36,110 @@ export class MemStorage implements IStorage {
   private initializeSurveyTypes() {
     const defaultTypes: InsertSurveyType[] = [
       {
-        nombre: "Satisfacción General",
-        descripcion: "Encuesta para evaluar la satisfacción general del servicio",
+        nombre: "Autoridades Locales y Regionales",
+        descripcion: "Evaluar el rol de las administraciones públicas en la dinamización del ecosistema CIT, su nivel de compromiso con la innovación y la sostenibilidad territorial.",
         campos: [
-          { tipo: "rating", label: "Nivel de satisfacción", required: true },
-          { tipo: "text", label: "Comentarios", required: false }
+          {
+            tipo: "text",
+            label: "¿Cuáles son los principales retos que afronta su localidad o región en materia de desarrollo territorial?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Cómo se coordinan los distintos niveles de gobierno en la gestión del territorio?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Existen barreras o carencias que dificulten esta articulación?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Qué papel considera que deben desempeñar los Centros de Innovación Territorial en la transformación de su territorio?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Qué acciones o programas se han implementado para promover la sostenibilidad y la adaptación climática?",
+            required: true
+          }
         ]
       },
       {
-        nombre: "Evaluación de Producto",
-        descripcion: "Encuesta para evaluar productos específicos",
+        nombre: "Sector Privado y Empresarial",
+        descripcion: "Identificar oportunidades de innovación, evaluar los obstáculos para la sostenibilidad en el ámbito empresarial y potenciar la colaboración público-privada.",
         campos: [
-          { tipo: "select", label: "Producto", options: ["A", "B", "C"], required: true },
-          { tipo: "rating", label: "Calidad", required: true },
-          { tipo: "text", label: "Sugerencias", required: false }
+          {
+            tipo: "text",
+            label: "¿Cuáles son los sectores productivos más relevantes en su área?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿En qué nivel se encuentra la adopción de soluciones digitales o tecnológicas en su sector?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Qué prácticas relacionadas con la eficiencia de recursos, energías renovables o economía circular están integrando?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Cómo se promueve la participación de mujeres y jóvenes en puestos de liderazgo?",
+            required: true
+          }
+        ]
+      },
+      {
+        nombre: "BFI-10 Cuestionario de Personalidad",
+        descripcion: "Evaluación rápida de los cinco grandes rasgos de personalidad mediante 10 preguntas.",
+        campos: [
+          {
+            tipo: "rating",
+            label: "Soy alguien que es extrovertido/a, sociable",
+            required: true,
+            options: [1, 2, 3, 4, 5],
+            metadata: { trait: "E", inverted: false }
+          },
+          {
+            tipo: "rating",
+            label: "Soy alguien que es reservado/a",
+            required: true,
+            options: [1, 2, 3, 4, 5],
+            metadata: { trait: "E", inverted: true }
+          },
+          {
+            tipo: "rating",
+            label: "Soy alguien que tiende a ser compasivo/a",
+            required: true,
+            options: [1, 2, 3, 4, 5],
+            metadata: { trait: "A", inverted: false }
+          },
+          {
+            tipo: "rating",
+            label: "Soy alguien que puede ser frío/a e insensible",
+            required: true,
+            options: [1, 2, 3, 4, 5],
+            metadata: { trait: "A", inverted: true }
+          },
+          {
+            tipo: "rating",
+            label: "Soy alguien que hace las cosas de manera eficiente y ordenada",
+            required: true,
+            options: [1, 2, 3, 4, 5],
+            metadata: { trait: "C", inverted: false }
+          }
         ]
       }
     ];
 
-    defaultTypes.forEach(type => this.createSurveyType(type));
+    defaultTypes.forEach(type => {
+      const id = this.currentId.surveyTypes++;
+      const newType = { ...type, id };
+      this.surveyTypes.set(id, newType);
+    });
   }
 
   async getRespondent(id: number): Promise<Respondent | undefined> {
@@ -74,7 +159,12 @@ export class MemStorage implements IStorage {
 
   async createSurvey(survey: InsertSurvey): Promise<Survey> {
     const id = this.currentId.surveys++;
-    const newSurvey = { ...survey, id };
+    const newSurvey = { 
+      ...survey, 
+      id,
+      fechaCreacion: new Date(),
+      fechaActualizacion: new Date()
+    };
     this.surveys.set(id, newSurvey);
     return newSurvey;
   }
@@ -82,8 +172,12 @@ export class MemStorage implements IStorage {
   async updateSurvey(id: number, update: Partial<Survey>): Promise<Survey> {
     const survey = this.surveys.get(id);
     if (!survey) throw new Error("Survey not found");
-    
-    const updatedSurvey = { ...survey, ...update };
+
+    const updatedSurvey = { 
+      ...survey, 
+      ...update,
+      fechaActualizacion: new Date() 
+    };
     this.surveys.set(id, updatedSurvey);
     return updatedSurvey;
   }
