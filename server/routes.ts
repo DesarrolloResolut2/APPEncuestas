@@ -24,7 +24,22 @@ export function registerRoutes(app: Express) {
       res.status(404).json({ error: "Encuestado no encontrado" });
       return;
     }
-    res.json(respondent);
+
+    // Obtener las encuestas del respondent
+    const surveys = await storage.getSurveysByRespondent(id);
+    res.json({ ...respondent, surveys });
+  });
+
+  app.get("/api/respondents", async (_req, res) => {
+    const respondents = await storage.getRespondents();
+    // Para cada respondent, obtener sus encuestas
+    const respondentsWithSurveys = await Promise.all(
+      respondents.map(async (respondent) => {
+        const surveys = await storage.getSurveysByRespondent(respondent.id);
+        return { ...respondent, surveys };
+      })
+    );
+    res.json(respondentsWithSurveys);
   });
 
   // Survey routes

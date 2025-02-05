@@ -3,6 +3,7 @@ import { Respondent, InsertRespondent, Survey, InsertSurvey, SurveyType, InsertS
 export interface IStorage {
   // Respondents
   getRespondent(id: number): Promise<Respondent | undefined>;
+  getRespondents(): Promise<Respondent[]>;
   createRespondent(respondent: InsertRespondent): Promise<Respondent>;
 
   // Surveys
@@ -233,6 +234,10 @@ export class MemStorage implements IStorage {
       const newType = { ...type, id };
       this.surveyTypes.set(id, newType);
     });
+  }
+
+  async getRespondents(): Promise<Respondent[]> {
+    return Array.from(this.respondents.values());
   }
 
   async getRespondent(id: number): Promise<Respondent | undefined> {
