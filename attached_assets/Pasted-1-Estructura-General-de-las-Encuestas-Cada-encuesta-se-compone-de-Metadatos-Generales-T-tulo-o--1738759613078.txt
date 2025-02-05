@@ -1,0 +1,339 @@
+1. Estructura General de las Encuestas
+Cada encuesta se compone de:
+
+Metadatos Generales:
+
+Título o nombre de la encuesta
+Objetivo
+Público o agente al que está dirigida
+Secciones:
+
+Título y descripción (opcional) de la sección
+Conjunto de preguntas agrupadas por temática
+Preguntas:
+
+Texto de la pregunta
+Tipo de respuesta (respuesta abierta, selección única, selección múltiple, escala numérica, etc.)
+Validaciones o instrucciones adicionales (por ejemplo, “seleccione hasta 3 opciones”)
+En ciertos casos, se incluye la lógica de recodificación o fórmulas para calcular puntuaciones (como en el Cuestionario BFI-10).
+Recomendación:
+Utilizar una estructura jerárquica (por ejemplo, en formato JSON) que permita definir cada encuesta de forma dinámica, de modo que se puedan agregar o modificar encuestas sin necesidad de cambios a nivel de código.
+
+2. Detalle de las Encuestas
+2.1. Guía de Entrevista por Tipo de Agente
+Esta categoría agrupa encuestas según el tipo de agente. Cada una tiene un objetivo y un conjunto de preguntas clave.
+
+2.1.1. Autoridades Locales y Regionales
+Objetivo:
+Evaluar el rol de las administraciones públicas en la dinamización del ecosistema CIT, su nivel de compromiso con la innovación y la sostenibilidad territorial, y las áreas donde requieren fortalecimiento.
+
+Preguntas Clave (13 ítems):
+
+¿Cuáles son los principales retos que afronta su localidad o región en materia de desarrollo territorial (por ejemplo, despoblación, empleo, infraestructura)?
+¿Cómo se coordinan los distintos niveles de gobierno (local, regional, nacional) en la gestión del territorio?
+¿Existen barreras o carencias que dificulten esta articulación?
+¿Qué papel considera que deben desempeñar los Centros de Innovación Territorial en la transformación de su territorio?
+¿En qué áreas o sectores ve más factible su apoyo?
+¿Qué acciones o programas se han implementado para promover la sostenibilidad y la adaptación climática?
+¿Cómo podrían los CIT contribuir a reforzar dichas iniciativas?
+¿Qué mecanismos existen para involucrar a mujeres y jóvenes en la toma de decisiones?
+¿Cuáles son las principales barreras para garantizar una participación más equitativa y diversa?
+¿Qué recursos, herramientas o capacidades requeriría su administración para optimizar la colaboración con el CIT?
+¿Necesitan apoyo técnico, capacitación, financiamiento, etc.?
+¿Qué estrategias o medidas considera esenciales para lograr un mayor impacto en el desarrollo local o regional?
+¿Hay experiencias o modelos exitosos que se puedan replicar?
+Notas para el desarrollador:
+
+Las respuestas pueden ser de tipo texto abierto o de selección en caso de respuestas predefinidas.
+Se deben implementar validaciones (por ejemplo, número de respuestas permitidas) en el frontend y/o backend.
+2.1.2. Sector Privado y Empresarial
+Objetivo:
+Identificar oportunidades de innovación, evaluar los obstáculos para la sostenibilidad en el ámbito empresarial y potenciar la colaboración público-privada en el ecosistema CIT.
+
+Preguntas Clave (12 ítems):
+
+¿Cuáles son los sectores productivos más relevantes en su área?
+¿Qué factores impulsan o frenan su desarrollo?
+¿En qué nivel se encuentra la adopción de soluciones digitales o tecnológicas en su sector?
+¿Qué oportunidades brindan estas tecnologías para aumentar la competitividad?
+¿Qué prácticas relacionadas con la eficiencia de recursos, energías renovables o economía circular están integrando o desean implementar?
+¿Qué incentivos o apoyos facilitarían esta transición hacia modelos más sostenibles?
+¿Cómo se promueve la participación de mujeres y jóvenes en puestos de liderazgo u oportunidades de formación?
+¿Qué iniciativas han resultado más efectivas para fomentar la equidad en el entorno laboral?
+¿De qué manera podría un CIT respaldar a las empresas (acceso a nuevos mercados, networking, innovación, etc.)?
+¿Qué tipo de alianzas estratégicas serían clave para impulsar proyectos conjuntos de alto impacto?
+¿Cuáles son los principales obstáculos que enfrentan las empresas para crecer o innovar (financiamiento, formación, burocracia, etc.)?
+¿Qué soluciones se podrían articular con el apoyo de un CIT?
+2.1.3. Organizaciones de Conocimiento (Universidades, Centros de Investigación)
+Objetivo:
+Analizar cómo la academia y la investigación aportan al desarrollo territorial mediante la generación y transferencia de conocimiento, y cómo pueden colaborar de forma más efectiva con el CIT.
+
+Preguntas Clave (9 ítems):
+
+¿Qué líneas de investigación en su institución tienen un impacto directo o potencial en el desarrollo local o regional (en ámbitos como la sostenibilidad, la tecnología, la salud, etc.)?
+¿Cómo se coordinan con empresas y gobiernos para transferir los resultados de la investigación al territorio?
+¿Qué experiencias positivas pueden compartir?
+¿Qué iniciativas en transición ecológica, innovación social o desarrollo tecnológico han sido más relevantes?
+¿Cómo podrían escalar o replicarse en otros lugares?
+¿Cuál es la representación de mujeres y jóvenes investigadores en proyectos de I+D+i?
+¿Qué acciones efectivas han fomentado la inclusión y la igualdad de oportunidades?
+¿En qué áreas el CIT podría catalizar la transferencia de conocimiento (laboratorios de innovación, spin-offs, asesorías)?
+¿Qué requisitos consideran esenciales para establecer una colaboración estable y fructífera?
+2.1.4. Sociedad Civil y Tercer Sector
+Objetivo:
+Determinar el nivel de participación ciudadana en la planificación y ejecución del desarrollo territorial, así como las principales preocupaciones sociales y ambientales de la comunidad.
+
+Preguntas Clave (10 ítems):
+
+¿Qué nivel de involucramiento tiene la población en iniciativas de desarrollo local o regional?
+¿Existen foros, asambleas o comisiones ciudadanas que funcionen de manera regular?
+¿Cuáles son los proyectos o movimientos ciudadanos que han generado mayores cambios positivos?
+¿Qué factores han contribuido a su éxito (liderazgo, financiación, alianzas)?
+¿Qué efectos del cambio climático percibe la comunidad en su territorio?
+¿Se han impulsado acciones concretas de mitigación o adaptación?
+¿Cómo se promueve la participación de mujeres, jóvenes y otros colectivos en situación de vulnerabilidad?
+¿Qué barreras persisten y cómo podrían superarse?
+¿Qué servicios, recursos o metodologías del CIT podrían respaldar o ampliar el alcance de las organizaciones sociales?
+¿Cómo se podría mejorar la comunicación y coordinación entre la sociedad civil y el CIT?
+2.1.5. Entidades Financieras y Apoyo al Emprendimiento
+Objetivo:
+Explorar el papel de la banca, fondos de inversión y organismos de apoyo en la promoción de proyectos y emprendimientos con enfoque sostenible e inclusivo, y su vinculación potencial con el CIT.
+
+Preguntas Clave (10 ítems):
+
+¿Qué líneas de crédito o instrumentos de financiación están disponibles para iniciativas de innovación y desarrollo local?
+¿Existen programas específicos para zonas rurales o proyectos de alto impacto social y ambiental?
+¿Cuáles son las dificultades más habituales para acceder a fondos (falta de avales, desconocimiento de requisitos, costos)?
+¿Cómo podrían abordarse o mitigarse?
+¿Existen mecanismos o políticas que incentiven el acceso de mujeres emprendedoras a recursos financieros?
+¿Qué obstáculos enfrentan habitualmente las emprendedoras, y qué soluciones se proponen?
+¿Qué incentivos o fondos específicos hay para proyectos que impulsen la economía circular, energías renovables o digitalización?
+¿Cómo evalúan su efectividad y accesibilidad?
+¿Qué tipo de alianzas podrían establecerse con el CIT para agilizar la canalización de recursos hacia emprendimientos locales?
+¿Cómo se podría mejorar la difusión de estas oportunidades de financiamiento?
+2.2. Cuestionario BFI-10
+Este cuestionario mide cinco dimensiones de la personalidad utilizando 10 ítems. Se debe presentar con las siguientes instrucciones y estructura:
+
+Instrucciones Generales
+Indicaciones:
+
+Marca con un número del 1 al 5 en cada frase.
+La escala es:
+1 = Muy en desacuerdo
+2 = En desacuerdo
+3 = Ni de acuerdo ni en desacuerdo
+4 = De acuerdo
+5 = Muy de acuerdo
+Recodificación de Ítems Invertidos:
+Los ítems marcados con “*R” son invertidos. Para estos se debe aplicar la siguiente fórmula a la puntuación original:
+Puntuación recodificada = 6 − Puntuación original
+Por ejemplo, si en un ítem invertido se marca “5”, la puntuación recodificada es “1”.
+
+Ítems del Cuestionario
+[E] Soy alguien que es extrovertido/a, sociable.
+[E*R] Soy alguien que es reservado/a.
+[A] Soy alguien que tiende a ser compasivo/a, tiende a conmoverse fácilmente.
+[A*R] Soy alguien que puede ser frío/a e insensible.
+[C] Soy alguien que hace las cosas de manera eficiente y ordenada.
+[C*R] Soy alguien que tiende a ser perezoso/a.
+[N] Soy alguien que se preocupa con facilidad.
+[N*R] Soy alguien que se mantiene relajado/a, maneja bien el estrés.
+[O] Soy alguien que tiene una imaginación activa.
+[O*R] Soy alguien que prefiere no adentrarse en ideas abstractas.
+Cálculo de Resultados
+Dimensiones y Cálculo:
+
+Extraversión (E): Suma de los ítems 1 y 2 (recordando recodificar el ítem 2).
+Amabilidad (A): Suma de los ítems 3 y 4 (recodificar el ítem 4).
+Responsabilidad (C): Suma de los ítems 5 y 6 (recodificar el ítem 6).
+Neuroticismo (N): Suma de los ítems 7 y 8 (recodificar el ítem 8).
+Apertura (O): Suma de los ítems 9 y 10 (recodificar el ítem 10).
+Interpretación:
+Una mayor suma en cada dimensión indica una mayor presencia de la característica evaluada. Se debe tener en cuenta que, al tratarse de solo 10 ítems, la exactitud es limitada en comparación con escalas más extensas (por ejemplo, BFI-44, NEO-PI-R).
+
+Notas Técnicas para el Desarrollador:
+
+Implementar la recodificación de los ítems invertidos ya sea en el frontend o en el backend.
+Garantizar que el cálculo de la suma se realice de forma correcta y se presente el resultado (y su interpretación) al usuario o se almacene para posteriores análisis.
+2.3. Encuesta para Comunidades Locales
+Objetivo:
+Identificar las principales necesidades, recursos y expectativas de la comunidad respecto a los CIT.
+
+Estructura de la Encuesta:
+
+Sección 1: Información General
+
+Preguntas:
+Ubicación geográfica:
+Opciones: Zona rural, Zona periurbana, Zona urbana.
+Edad:
+Rangos predefinidos (p.ej., Menos de 18, 18-29, 30-45, 46-60, Más de 60).
+Nivel educativo:
+Opciones: Sin estudios, Educación primaria, Educación secundaria, Formación técnica/profesional, Educación universitaria.
+Situación laboral:
+Opciones: Desempleado/a, Empleado/a, Emprendedor/a, Trabajador/a informal, Estudiante, Jubilado/a.
+Sección 2: Diagnóstico Territorial
+
+Preguntas:
+5. ¿Cuáles considera que son los tres principales problemas de su comunidad?
+Selección múltiple (hasta 3 opciones) con alternativas como: Falta de empleo, Acceso limitado a educación/formación, Falta de conectividad digital, Falta de infraestructuras, Problemas medioambientales, Escasa oferta cultural y recreativa, Baja participación ciudadana, Otro (especificar).
+Evaluación de la calidad de servicios públicos (transporte, salud, educación, internet y conectividad, seguridad ciudadana) mediante una escala del 1 (Muy deficiente) al 5 (Excelente).
+Calificación del nivel de emprendimiento (Opciones: Muy bajo, Bajo, Medio, Alto, Muy alto).
+Sección 3: Participación Ciudadana y Vinculación con el CIT
+
+Preguntas:
+8. ¿Ha participado en iniciativas comunitarias o de desarrollo territorial? (Sí/No).
+9. En caso afirmativo, ¿en cuáles?
+Opciones: Cooperativas, Asociaciones vecinales, Proyectos de economía circular, Voluntariado ambiental, Otro (especificar).
+¿Le gustaría participar en actividades del CIT?
+Selección múltiple (por ejemplo: Talleres de formación, Programas de emprendimiento, Espacios de coworking, Proyectos de sostenibilidad, Innovación tecnológica, Desarrollo cultural).
+2.4. Encuesta para Empresas y Cooperativas
+Objetivo:
+Evaluar el ecosistema productivo, las necesidades de innovación y la disposición a colaborar con los CIT.
+
+Estructura de la Encuesta:
+
+Sección 1: Información General
+
+Preguntas:
+Ubicación de la empresa/cooperativa:
+Opciones: Zona rural, Zona periurbana, Zona urbana.
+Tipo de actividad:
+Opciones: Agricultura, Industria, Comercio, Turismo, Tecnología e innovación, Servicios profesionales.
+Tamaño de la empresa:
+Opciones: Microempresa (1-5 empleados), Pequeña empresa (6-50 empleados), Mediana empresa (51-250 empleados), Gran empresa (+250 empleados).
+Sección 2: Diagnóstico del Ecosistema Productivo
+
+Preguntas:
+4. Principales retos que enfrenta su sector (selección múltiple, hasta 3 opciones):
+Opciones: Acceso a financiamiento, Falta de mano de obra calificada, Baja digitalización, Competencia con grandes empresas, Falta de infraestructura logística, Acceso limitado a mercados.
+Grado de digitalización de la empresa:
+Opciones: Bajo, Medio, Alto.
+Potencial de crecimiento en su sector:
+Opciones: Producción sustentable, Exportación, Innovación en procesos productivos, Digitalización.
+Sección 3: Relación con el CIT
+
+Preguntas:
+7. ¿Le interesaría colaborar con el CIT en proyectos de innovación? (Sí/No).
+8. En caso afirmativo, ¿en qué aspectos?
+Opciones: Investigación y desarrollo, Digitalización y modernización, Formación y capacitación, Financiación de proyectos.
+¿Qué tipo de infraestructura o servicios debería ofrecer el CIT para apoyar su sector?
+Selección múltiple (hasta 3 opciones), por ejemplo: Espacios de coworking o incubadoras, Acceso a redes de inversión, Conectividad digital avanzada, Programas de formación empresarial.
+2.5. Encuesta para Instituciones Académicas y Centros de Investigación
+Objetivo:
+Analizar oportunidades de colaboración en transferencia de conocimiento, I+D y formación.
+
+Estructura de la Encuesta:
+
+Sección 1: Información General
+
+Preguntas:
+Nombre de la institución o centro de investigación.
+Ubicación:
+Opciones: Zona rural, Zona periurbana, Zona urbana.
+Área de especialización:
+Opciones: Ciencias sociales, Tecnología e innovación, Medio ambiente, Emprendimiento.
+Sección 2: Relación con el Territorio y el CIT
+
+Preguntas:
+4. ¿Cómo evalúa la conexión entre su institución y el desarrollo territorial?
+Escala: Muy débil a Muy fuerte.
+¿Ha participado en proyectos de innovación territorial? (Sí/No).
+En caso afirmativo, ¿en qué áreas?
+Opciones: Proyectos ambientales, Desarrollo rural, Digitalización, Economía circular.
+¿Qué tipo de colaboración le gustaría establecer con los CIT?
+Opciones: Programas de formación, Transferencia tecnológica, Investigación aplicada, Redes de conocimiento.
+2.6. Encuesta sobre Dinámicas Territoriales en Apoyo al Ecosistema CIT
+Objetivo:
+Recopilar información clave sobre las dinámicas territoriales para fortalecer las acciones de los CIT, identificando retos, oportunidades y prioridades.
+
+Estructura de la Encuesta:
+
+Sección 1: Información General
+
+Preguntas:
+¿Cuál es su rol o cargo principal?
+Opciones: Autoridad local, Emprendedor/Empresario, Representante de sociedad civil, Investigador/Académico, Representante de administración pública (regional/nacional), Otro (especificar).
+¿En qué ámbito de acción desarrolla principalmente su actividad?
+Opciones: Local, Comarcal, Regional, Nacional.
+¿En qué tipo de área reside?
+Opciones: Urbana, Rural, Mixta.
+Región y municipio (campo de texto).
+Sección 2: Retos y Oportunidades del Territorio
+
+Preguntas:
+5. ¿Cuáles son los principales retos que enfrenta su territorio?
+Selección múltiple (hasta 3 opciones); opciones: Despoblación, Pérdida de biodiversidad, Escasez de empleo local, Baja conectividad tecnológica, Débil participación ciudadana, Otro (especificar).
+¿Cuáles son las principales oportunidades de su territorio?
+Selección múltiple (hasta 3 opciones); opciones: Potencial de energías renovables, Turismo sostenible, Emprendimientos locales innovadores, Tradiciones culturales y patrimonio, Alianzas intersectoriales, Otro (especificar).
+Sección 3: Dinámicas de Participación
+
+Preguntas:
+7. ¿Cómo evalúa el nivel de participación ciudadana en iniciativas locales?
+Opciones: Muy alta, Alta, Moderada, Baja, Muy baja.
+¿Qué factores considera que limitan la participación ciudadana en su comunidad?
+Selección múltiple (hasta 2 opciones); opciones: Falta de tiempo, Desinformación sobre las iniciativas, Desconfianza hacia las instituciones, Falta de recursos económicos, Otro (especificar).
+¿Cómo podría fortalecerse la participación ciudadana en su territorio?
+Selección múltiple (hasta 2 opciones); opciones: Creando espacios de diálogo accesibles, Ofreciendo incentivos económicos o materiales, Formando líderes comunitarios, Facilitando información clara y accesible, Otro (especificar).
+Sección 4: Infraestructura y Servicios
+
+Preguntas:
+10. ¿Qué infraestructuras considera más necesarias para el desarrollo de su territorio?
+- Selección múltiple (hasta 3 opciones); opciones: Redes digitales y tecnológicas, Transporte público sostenible, Energías renovables, Espacios comunitarios (educativos, culturales, sociales), Otro (especificar).
+11. ¿Qué servicios del CIT cree que son más relevantes para su comunidad?
+- Selección múltiple (hasta 3 opciones); opciones: Formación y capacitación en sostenibilidad, Acceso a financiación o subvenciones, Apoyo técnico para proyectos locales, Redes de colaboración y alianzas, Otro (especificar).
+Sección 5: Impacto Ambiental y Climático
+
+Preguntas:
+12. ¿Cómo evalúa el impacto del cambio climático en su región?
+- Opciones: Muy alto, Alto, Moderado, Bajo, No aplica.
+13. ¿Qué iniciativas existen en su territorio para mitigar el cambio climático?
+- Opciones: Energías renovables, Gestión sostenible de recursos naturales, Agricultura y ganadería sostenible, No existen iniciativas destacables, Otro (especificar).
+Sección 6: Pregunta Final
+
+Pregunta:
+14. ¿Qué aspectos considera clave para fortalecer el ecosistema CIT en su territorio?
+- Selección múltiple (hasta 2 opciones); opciones: Mayor financiación para proyectos locales, Capacitación y formación técnica especializada, Mayor articulación entre actores territoriales, Promoción de redes nacionales e internacionales, Otro (especificar).
+3. Recomendaciones para el Desarrollo
+Modelo de Datos:
+Se recomienda crear una estructura de datos flexible para las encuestas. Por ejemplo:
+
+Una tabla o colección para Encuestas que contenga metadatos (ID, título, objetivo, tipo de agente) y una propiedad para las Secciones.
+Cada Sección contiene un array de Preguntas.
+Cada Pregunta incluye:
+id
+texto
+tipoRespuesta (por ejemplo, "texto", "opción múltiple", "escala", etc.)
+opciones (en caso de selección)
+validaciones (por ejemplo, “máximo 3 respuestas”, “recodificación” para BFI-10, etc.)
+Instrucciones o ayuda adicional.
+Almacenamiento:
+Dependiendo de la flexibilidad requerida, se puede almacenar la definición de las encuestas en formato JSON (por ejemplo, en un campo JSONB en PostgreSQL) o en tablas relacionales normalizadas.
+
+Frontend Dinámico:
+La aplicación debe renderizar formularios de forma dinámica en base a la definición de cada encuesta obtenida desde el backend.
+
+Validaciones y Lógica de Cálculo:
+Prestar especial atención al Cuestionario BFI-10, implementando la recodificación y el cálculo de sumas para cada dimensión de la personalidad.
+
+Internacionalización y Accesibilidad:
+Diseñar la interfaz de manera accesible y con posibilidad de incluir otros idiomas en el futuro.
+
+4. Flujo de Integración
+Definición y Almacenamiento:
+
+Crear y almacenar en la base de datos la definición de cada encuesta (usando la estructura descrita anteriormente).
+Opcional: Implementar una interfaz de administración para editar o agregar nuevas encuestas.
+API de Encuestas:
+
+Endpoint para obtener la lista de encuestas disponibles según el tipo de agente o público objetivo.
+Endpoint para obtener la definición completa de una encuesta (incluyendo secciones y preguntas).
+Endpoint para guardar respuestas, donde se puedan aplicar las validaciones y cálculos necesarios (como el procesamiento del BFI-10).
+Frontend:
+
+Renderizar dinámicamente los formularios en base a la definición de cada encuesta.
+Validar las respuestas según las restricciones definidas (por ejemplo, cantidad máxima de selecciones, rangos en escalas, etc.).
+Implementar la lógica para el recálculo de ítems invertidos y el cálculo de puntajes en el cuestionario BFI-10, ya sea en el cliente o a través de llamadas al backend.
+Reporte y Análisis:
+
+Una vez almacenadas las respuestas, diseñar reportes o vistas de análisis que permitan evaluar los resultados por encuesta y por dimensión (especialmente para el BFI-10).
