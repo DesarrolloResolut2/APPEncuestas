@@ -12,14 +12,15 @@ interface BFIDimension {
 }
 
 function calculateBFIScores(respuestas: Record<string, number>): BFIDimension[] {
-  // Ítems invertidos: 2, 4, 6, 8, 10
-  const invertedItems = [1, 3, 5, 7, 9]; // Índices 0-based para los ítems 2,4,6,8,10
-  const recodedResponses = Object.entries(respuestas).map(([key, value]) => {
-    const index = parseInt(key);
-    return invertedItems.includes(index) ? 6 - value : value;
+  // Recodificar ítems invertidos (2,4,6,8,10)
+  const recodedResponses = { ...respuestas };
+  [1, 3, 5, 7, 9].forEach(index => {
+    if (recodedResponses[index] !== undefined) {
+      recodedResponses[index] = 6 - recodedResponses[index];
+    }
   });
 
-  // Calcular dimensiones
+  // Calcular dimensiones sumando pares de ítems
   const dimensions: BFIDimension[] = [
     {
       name: "Extraversión",
