@@ -93,6 +93,99 @@ export class MemStorage implements IStorage {
         ]
       },
       {
+        nombre: "Organizaciones de Conocimiento",
+        descripcion: "Analizar cómo la academia y la investigación aportan al desarrollo territorial mediante la generación y transferencia de conocimiento.",
+        campos: [
+          {
+            tipo: "text",
+            label: "¿Qué líneas de investigación en su institución tienen un impacto directo o potencial en el desarrollo local o regional?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Cómo se coordinan con empresas y gobiernos para transferir los resultados de la investigación al territorio?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Qué iniciativas en transición ecológica, innovación social o desarrollo tecnológico han sido más relevantes?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Cuál es la representación de mujeres y jóvenes investigadores en proyectos de I+D+i?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿En qué áreas el CIT podría catalizar la transferencia de conocimiento?",
+            required: true
+          }
+        ]
+      },
+      {
+        nombre: "Sociedad Civil y Tercer Sector",
+        descripcion: "Determinar el nivel de participación ciudadana en la planificación y ejecución del desarrollo territorial.",
+        campos: [
+          {
+            tipo: "text",
+            label: "¿Qué nivel de involucramiento tiene la población en iniciativas de desarrollo local o regional?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Existen foros, asambleas o comisiones ciudadanas que funcionen de manera regular?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Cuáles son los proyectos o movimientos ciudadanos que han generado mayores cambios positivos?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Qué efectos del cambio climático percibe la comunidad en su territorio?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Cómo se promueve la participación de mujeres, jóvenes y otros colectivos en situación de vulnerabilidad?",
+            required: true
+          }
+        ]
+      },
+      {
+        nombre: "Entidades Financieras y Apoyo al Emprendimiento",
+        descripcion: "Explorar el papel de la banca, fondos de inversión y organismos de apoyo en la promoción de proyectos y emprendimientos.",
+        campos: [
+          {
+            tipo: "text",
+            label: "¿Qué líneas de crédito o instrumentos de financiación están disponibles para iniciativas de innovación y desarrollo local?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Cuáles son las dificultades más habituales para acceder a fondos?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Existen mecanismos o políticas que incentiven el acceso de mujeres emprendedoras a recursos financieros?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Qué incentivos o fondos específicos hay para proyectos que impulsen la economía circular?",
+            required: true
+          },
+          {
+            tipo: "text",
+            label: "¿Qué tipo de alianzas podrían establecerse con el CIT para agilizar la canalización de recursos?",
+            required: true
+          }
+        ]
+      },
+      {
         nombre: "BFI-10 Cuestionario de Personalidad",
         descripcion: "Evaluación rápida de los cinco grandes rasgos de personalidad mediante 10 preguntas.",
         campos: [
@@ -159,8 +252,8 @@ export class MemStorage implements IStorage {
 
   async createSurvey(survey: InsertSurvey): Promise<Survey> {
     const id = this.currentId.surveys++;
-    const newSurvey = { 
-      ...survey, 
+    const newSurvey = {
+      ...survey,
       id,
       fechaCreacion: new Date(),
       fechaActualizacion: new Date()
@@ -173,10 +266,10 @@ export class MemStorage implements IStorage {
     const survey = this.surveys.get(id);
     if (!survey) throw new Error("Survey not found");
 
-    const updatedSurvey = { 
-      ...survey, 
+    const updatedSurvey = {
+      ...survey,
       ...update,
-      fechaActualizacion: new Date() 
+      fechaActualizacion: new Date()
     };
     this.surveys.set(id, updatedSurvey);
     return updatedSurvey;
