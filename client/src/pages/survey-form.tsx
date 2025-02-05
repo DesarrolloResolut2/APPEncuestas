@@ -48,7 +48,8 @@ export default function SurveyForm() {
           title: "Encuesta enviada",
           description: "Gracias por completar la encuesta",
         });
-        setLocation(`/survey-history`);
+        // Redirigir al mismo encuestado a la selección de encuestas
+        setLocation(`/survey/${respondentId}`);
       } else {
         throw new Error("Error al enviar la encuesta");
       }
@@ -123,7 +124,18 @@ export default function SurveyForm() {
         <CardContent>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             {surveyType.campos.map((field, index) => renderField(field, index))}
-            <Button type="submit">Enviar Encuesta</Button>
+            <div className="flex justify-between items-center pt-4">
+              <Button 
+                type="button" 
+                variant="outline"
+                onClick={() => setLocation(`/survey/${respondentId}`)}
+              >
+                Volver
+              </Button>
+              <Button type="submit">
+                Enviar y continuar encuestando
+              </Button>
+            </div>
           </form>
         </CardContent>
       </Card>
