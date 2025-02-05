@@ -11,7 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
-import { type Respondent, type Survey } from "@shared/schema";
+import { type Respondent, type Survey, surveyStatus } from "@shared/schema";
+import { Eye } from "lucide-react";
 
 interface RespondentWithSurveys extends Respondent {
   surveys: Survey[];
@@ -74,6 +75,7 @@ export default function SurveyHistory() {
                       <TableHead>Tipo de Encuesta</TableHead>
                       <TableHead>Estado</TableHead>
                       <TableHead>Fecha</TableHead>
+                      <TableHead className="text-right">Acciones</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -81,10 +83,21 @@ export default function SurveyHistory() {
                       <TableRow key={survey.id}>
                         <TableCell>{survey.surveyTypeId}</TableCell>
                         <TableCell>
-                          {survey.estado === 'completed' ? 'Completada' : 'Pendiente'}
+                          {survey.estado === surveyStatus.COMPLETED ? 'Completada' : 'Pendiente'}
                         </TableCell>
                         <TableCell>
                           {new Date(survey.fechaCreacion).toLocaleDateString()}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 w-8 p-0"
+                            onClick={() => setLocation(`/survey-results/${survey.id}`)}
+                          >
+                            <Eye className="h-4 w-4" />
+                            <span className="sr-only">Ver resultados</span>
+                          </Button>
                         </TableCell>
                       </TableRow>
                     ))}

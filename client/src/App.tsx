@@ -9,6 +9,7 @@ import Register from "@/pages/register";
 import Survey from "@/pages/survey";
 import SurveyForm from "@/pages/survey-form";
 import SurveyHistory from "@/pages/survey-history";
+import SurveyResults from "@/pages/survey-results";
 
 function Router() {
   return (
@@ -21,6 +22,7 @@ function Router() {
           <Route path="/survey/:id" component={Survey} />
           <Route path="/survey/:respondentId/:typeId" component={SurveyForm} />
           <Route path="/survey-history" component={SurveyHistory} />
+          <Route path="/survey-results/:id" component={SurveyResults} />
           <Route component={NotFound} />
         </Switch>
       </main>
