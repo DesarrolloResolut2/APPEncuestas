@@ -1,0 +1,164 @@
+1. Visión General del Cuestionario BFI-10
+El Cuestionario BFI-10 evalúa cinco dimensiones de la personalidad (Extraversión, Amabilidad, Responsabilidad, Neuroticismo y Apertura) mediante 10 ítems. Cada ítem se responde en una escala de 1 a 5, donde:
+
+1 = Muy en desacuerdo
+2 = En desacuerdo
+3 = Ni de acuerdo ni en desacuerdo
+4 = De acuerdo
+5 = Muy de acuerdo
+Algunos ítems están marcados como invertidos (se indican con “*R” o “(R)”), lo que significa que su puntuación debe transformarse antes de calcular la suma final de cada dimensión.
+
+2. Flujo de Trabajo y Recolección de Respuestas
+2.1. Presentación de las Instrucciones y Preguntas
+Mostrar Instrucciones Generales:
+
+Indicar al usuario que lea detenidamente cada afirmación y responda de acuerdo a su primera impresión.
+Informar que no existen respuestas “buenas” o “malas”, se trata de su percepción personal.
+Presentar los 10 Ítems del Cuestionario:
+Cada ítem se debe mostrar con el texto correspondiente y, en el caso de ítems invertidos, se debe incluir (en la documentación o en un tooltip) la nota de que se tratará de forma inversa durante el procesamiento, aunque esto puede permanecer oculto al usuario final.
+
+Ejemplo de ítem normal:
+Ítem 1: “Soy alguien que es extrovertido/a, sociable.”
+Ejemplo de ítem invertido:
+Ítem 2: “Soy alguien que es reservado/a.” (Este ítem es invertido, por lo que la respuesta deberá recodificarse).
+Captura de Respuestas:
+Utilizar un componente (por ejemplo, un formulario o una serie de controles) para que el usuario seleccione un valor del 1 al 5 para cada ítem.
+
+Las respuestas se deben almacenar temporalmente en un objeto o estructura (por ejemplo, un array o diccionario) asociando cada ítem a su valor numérico.
+3. Lógica de Recodificación de Ítems Invertidos
+3.1. Identificación de Ítems Invertidos
+Los ítems que requieren recodificación son aquellos marcados con “*R” o “(R)”.
+Ítems a invertir: 2, 4, 6, 8 y 10.
+3.2. Fórmula de Recodificación
+Fórmula:
+Para cada ítem invertido, la puntuación recodificada se calcula con la fórmula:
+
+Puntuaci
+o
+ˊ
+n recodificada
+=
+6
+−
+Puntuaci
+o
+ˊ
+n original
+Puntuaci 
+o
+ˊ
+ n recodificada=6−Puntuaci 
+o
+ˊ
+ n original
+Ejemplo:
+Si un usuario selecciona “5” en el ítem invertido, la puntuación recodificada será:
+
+6
+−
+5
+=
+1
+6−5=1
+3.3. Implementación de la Recodificación
+Al momento de procesar las respuestas, recorrer la lista de ítems y, para cada uno:
+
+Si el ítem es invertido, aplicar la fórmula de recodificación.
+Si el ítem no es invertido, conservar la puntuación original.
+Pseudocódigo Ejemplo:
+
+javascript
+Copiar
+// Suponiendo que las respuestas se almacenan en un objeto: respuestas = {1: 4, 2: 5, 3: 3, ...}
+const respuestasRecodificadas = {};
+
+// Definir los ítems invertidos:
+const itemsInvertidos = [2, 4, 6, 8, 10];
+
+for (let i = 1; i <= 10; i++) {
+  const valorOriginal = respuestas[i];
+  if (itemsInvertidos.includes(i)) {
+    respuestasRecodificadas[i] = 6 - valorOriginal;
+  } else {
+    respuestasRecodificadas[i] = valorOriginal;
+  }
+}
+4. Cálculo de la Puntuación por Dimensión
+Una vez recodificadas las respuestas de los ítems invertidos, se procede a calcular la puntuación final para cada dimensión sumando la respuesta de dos ítems asociados:
+
+Extraversión (E):
+Suma de ítems 1 y 2 (recodificado).
+
+Amabilidad (A):
+Suma de ítems 3 y 4 (recodificado).
+
+Responsabilidad (C):
+Suma de ítems 5 y 6 (recodificado).
+
+Neuroticismo (N):
+Suma de ítems 7 y 8 (recodificado).
+
+Apertura (O):
+Suma de ítems 9 y 10 (recodificado).
+
+4.1. Ejemplo de Cálculo
+Supongamos que el usuario ha dado las siguientes respuestas (antes de la recodificación):
+
+Ítem	Respuesta	¿Invertido?
+1	4	No
+2	5	Sí
+3	3	No
+4	2	Sí
+5	4	No
+6	3	Sí
+7	2	No
+8	4	Sí
+9	5	No
+10	1	Sí
+Aplicamos la recodificación para los invertidos:
+
+Ítem 2: 6 - 5 = 1
+Ítem 4: 6 - 2 = 4
+Ítem 6: 6 - 3 = 3
+Ítem 8: 6 - 4 = 2
+Ítem 10: 6 - 1 = 5
+Luego, se calcula la suma para cada dimensión:
+
+Extraversión (E): Ítem 1 (4) + Ítem 2 (1) = 5
+Amabilidad (A): Ítem 3 (3) + Ítem 4 (4) = 7
+Responsabilidad (C): Ítem 5 (4) + Ítem 6 (3) = 7
+Neuroticismo (N): Ítem 7 (2) + Ítem 8 (2) = 4
+Apertura (O): Ítem 9 (5) + Ítem 10 (5) = 10
+5. Interpretación de los Resultados
+Concepto Básico:
+Una mayor suma en cada dimensión indica que la persona tiende a mostrar de forma más marcada la característica evaluada.
+
+Por ejemplo, una puntuación alta en Extraversión sugiere que la persona es muy extrovertida.
+Limitaciones:
+Dado que el cuestionario solo tiene 10 ítems, la exactitud de la evaluación es limitada. Se recomienda utilizar escalas más largas (como BFI-44 o NEO-PI-R) para evaluaciones más precisas.
+
+6. Integración de la Lógica en la Aplicación
+6.1. En el Frontend
+Renderizado Dinámico:
+Mostrar cada pregunta con opciones de selección (radio buttons o una lista desplegable) para que el usuario elija un número entre 1 y 5.
+Validación de Entrada:
+Verificar que el usuario haya respondido todos los ítems antes de permitir el envío.
+Procesamiento Local (Opcional):
+Se puede implementar la lógica de recodificación y cálculo de sumas en el frontend para proporcionar retroalimentación inmediata, o bien enviar las respuestas sin procesar al backend.
+6.2. En el Backend
+Recepción de Respuestas:
+Definir un endpoint que reciba las respuestas del cuestionario.
+Procesamiento y Cálculo:
+Aplicar la recodificación de ítems invertidos.
+Calcular la suma de los ítems correspondientes para cada dimensión.
+Almacenamiento y Reporte:
+Guardar tanto las respuestas originales como las recodificadas y las puntuaciones finales en la base de datos para posteriores análisis o generación de reportes.
+7. Consideraciones Finales
+Consistencia en la Validación:
+Asegurarse de que la validación de que cada ítem tenga un valor entre 1 y 5 se realice en ambos lados (frontend y backend) para evitar datos inconsistentes.
+
+Flexibilidad y Escalabilidad:
+La estructura de la lógica debe ser lo suficientemente modular para permitir cambios futuros, como la adición de nuevos ítems, cambios en la escala o en la fórmula de recodificación.
+
+Experiencia de Usuario:
+Proporcionar mensajes claros en caso de errores y, si es posible, ofrecer una breve explicación o retroalimentación sobre el resultado obtenido (recordando siempre las limitaciones de la escala).
