@@ -206,7 +206,7 @@ export class MemStorage implements IStorage {
           },
           {
             tipo: "rating",
-            label: "Soy alguien que tiende a ser compasivo/a",
+            label: "Soy alguien que tiende a ser compasivo/a, tiende a conmoverse fácilmente",
             required: true,
             options: [1, 2, 3, 4, 5],
             metadata: { trait: "A", inverted: false }
@@ -227,35 +227,35 @@ export class MemStorage implements IStorage {
           },
           {
             tipo: "rating",
-            label: "Soy alguien que tiende a ser desorganizado/a",
+            label: "Soy alguien que tiende a ser perezoso/a",
             required: true,
             options: [1, 2, 3, 4, 5],
             metadata: { trait: "C", inverted: true }
           },
           {
             tipo: "rating",
-            label: "Soy alguien que se preocupa mucho",
+            label: "Soy alguien que se preocupa con facilidad",
             required: true,
             options: [1, 2, 3, 4, 5],
             metadata: { trait: "N", inverted: false }
           },
           {
             tipo: "rating",
-            label: "Soy alguien que permanece tranquilo/a en situaciones tensas",
+            label: "Soy alguien que se mantiene relajado/a, maneja bien el estrés",
             required: true,
             options: [1, 2, 3, 4, 5],
             metadata: { trait: "N", inverted: true }
           },
           {
             tipo: "rating",
-            label: "Soy alguien que tiene intereses artísticos",
+            label: "Soy alguien que tiene una imaginación activa",
             required: true,
             options: [1, 2, 3, 4, 5],
             metadata: { trait: "O", inverted: false }
           },
           {
             tipo: "rating",
-            label: "Soy alguien que tiene pocos intereses artísticos",
+            label: "Soy alguien que prefiere no adentrarse en ideas abstractas",
             required: true,
             options: [1, 2, 3, 4, 5],
             metadata: { trait: "O", inverted: true }

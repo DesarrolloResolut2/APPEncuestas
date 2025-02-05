@@ -14,14 +14,14 @@ interface BFIDimension {
 function calculateBFIScores(respuestas: Record<string, number>): BFIDimension[] {
   // Recodificar ítems invertidos (2,4,6,8,10)
   const recodedResponses = { ...respuestas };
-  [2, 4, 6, 8, 10].forEach(index => {
-    const key = (index - 1).toString();
+  [1, 3, 5, 7, 9].forEach(index => {
+    const key = index.toString();
     if (recodedResponses[key] !== undefined) {
       recodedResponses[key] = 6 - recodedResponses[key];
     }
   });
 
-  // Calcular dimensiones sumando pares de ítems
+  // Calcular dimensiones sumando los pares de ítems (original + recodificado)
   const dimensions: BFIDimension[] = [
     {
       name: "Extraversión",
@@ -82,7 +82,7 @@ export default function SurveyResults() {
   const isBFISurvey = surveyType.nombre.includes("BFI-10");
   const respuestas = survey.respuestas as Record<string, number>;
 
-  console.log('Respuestas:', respuestas); // Added for debugging
+  console.log('Respuestas:', respuestas); 
 
   return (
     <div className="space-y-6">
