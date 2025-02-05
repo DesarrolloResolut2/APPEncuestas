@@ -12,14 +12,13 @@ export const respondents = pgTable("respondents", {
   telefono: text("telefono").notNull(),
 });
 
-// Define el esquema para los campos de la encuesta
 export const surveyFieldSchema = z.object({
   tipo: z.enum(["text", "select", "rating", "multiple"]),
   label: z.string(),
   required: z.boolean(),
   options: z.array(z.union([z.string(), z.number()])).optional(),
   metadata: z.object({
-    trait: z.string().optional(),
+    trait: z.enum(["E", "A", "C", "N", "O"]).optional(),
     inverted: z.boolean().optional()
   }).optional()
 });
