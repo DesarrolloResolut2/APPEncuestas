@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLocation } from "wouter";
-import { ClipboardList, History } from "lucide-react";
+import { UserPlus, Users } from "lucide-react";
 
 export default function Home() {
   const [_, setLocation] = useLocation();
@@ -11,7 +11,7 @@ export default function Home() {
       <div className="text-center space-y-4">
         <h1 className="text-4xl font-bold tracking-tight">Sistema de Encuestas</h1>
         <p className="text-lg text-muted-foreground">
-          Gestione encuestas y respuestas de forma sencilla
+          Gestione perfiles de encuestados y sus respuestas de forma sencilla
         </p>
       </div>
 
@@ -19,14 +19,14 @@ export default function Home() {
         <Card className="hover:shadow-lg transition-shadow">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <ClipboardList className="h-5 w-5" />
-              Nueva Encuesta
+              <UserPlus className="h-5 w-5" />
+              Nuevo Encuestado
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="mb-4">Comience una nueva encuesta registrando los datos del encuestado.</p>
+            <p className="mb-4">Registre un nuevo encuestado para comenzar el proceso de encuesta.</p>
             <Button onClick={() => setLocation("/register")}>
-              Comenzar
+              Registrar
             </Button>
           </CardContent>
         </Card>
@@ -34,14 +34,14 @@ export default function Home() {
         <Card className="hover:shadow-lg transition-shadow">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <History className="h-5 w-5" />
-              Ver Historial
+              <Users className="h-5 w-5" />
+              Ver Perfiles
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="mb-4">Revise las encuestas completadas y en progreso.</p>
+            <p className="mb-4">Acceda a los perfiles de encuestados y sus resultados.</p>
             <Button variant="secondary" onClick={() => setLocation("/survey-history")}>
-              Ver Historial
+              Ver Perfiles
             </Button>
           </CardContent>
         </Card>

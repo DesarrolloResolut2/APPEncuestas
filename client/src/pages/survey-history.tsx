@@ -8,18 +8,19 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Badge } from "@/components/ui/badge";
-import { format } from "date-fns";
-import { es } from "date-fns/locale";
-import { type Survey, type Respondent, surveyStatus } from "@shared/schema";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
+import { type Respondent, type Survey } from "@shared/schema";
 
-interface SurveyWithRespondent extends Survey {
-  respondent: Respondent;
+interface RespondentWithSurveys extends Respondent {
+  surveys: Survey[];
 }
 
 export default function SurveyHistory() {
-  const { data: surveys, isLoading } = useQuery<SurveyWithRespondent[]>({
-    queryKey: ["/api/surveys"],
+  const [_, setLocation] = useLocation();
+  const { data: respondents, isLoading } = useQuery<RespondentWithSurveys[]>({
+    queryKey: ["/api/respondents"],
   });
 
   if (isLoading) {
@@ -34,48 +35,70 @@ export default function SurveyHistory() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold mb-2">Historial de Encuestas</h1>
+        <h1 className="text-2xl font-bold mb-2">Perfiles de Encuestados</h1>
         <p className="text-muted-foreground">
-          Visualice todas las encuestas realizadas y su estado
+          Visualice todos los encuestados registrados y sus encuestas
         </p>
       </div>
 
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Fecha</TableHead>
-            <TableHead>Encuestado</TableHead>
-            <TableHead>Tipo</TableHead>
-            <TableHead>Estado</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {surveys?.map((survey) => (
-            <TableRow key={survey.id}>
-              <TableCell>
-                {format(new Date(survey.fechaCreacion), "PP", { locale: es })}
-              </TableCell>
-              <TableCell>
-                {survey.respondent.nombre} {survey.respondent.apellidos}
-              </TableCell>
-              <TableCell>{survey.surveyTypeId}</TableCell>
-              <TableCell>
-                <Badge
-                  variant={
-                    survey.estado === surveyStatus.COMPLETED
-                      ? "default"
-                      : "secondary"
-                  }
+      <div className="grid gap-6">
+        {respondents?.map((respondent) => (
+          <Card key={respondent.id}>
+            <CardContent className="pt-6">
+              <div className="flex justify-between items-start mb-4">
+                <div>
+                  <h2 className="text-xl font-semibold">
+                    {respondent.nombre} {respondent.apellidos}
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    {respondent.organizacion} - {respondent.trabajo}
+                  </p>
+                </div>
+                <Button 
+                  onClick={() => setLocation(`/survey/${respondent.id}`)}
+                  variant="outline"
                 >
-                  {survey.estado === surveyStatus.COMPLETED
-                    ? "Completada"
-                    : "Pendiente"}
-                </Badge>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+                  Nueva Encuesta
+                </Button>
+              </div>
+
+              <div className="text-sm mb-4">
+                <p>Email: {respondent.email}</p>
+                <p>Teléfono: {respondent.telefono}</p>
+              </div>
+
+              {respondent.surveys.length > 0 ? (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Tipo de Encuesta</TableHead>
+                      <TableHead>Estado</TableHead>
+                      <TableHead>Fecha</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {respondent.surveys.map((survey) => (
+                      <TableRow key={survey.id}>
+                        <TableCell>{survey.surveyTypeId}</TableCell>
+                        <TableCell>
+                          {survey.estado === 'completed' ? 'Completada' : 'Pendiente'}
+                        </TableCell>
+                        <TableCell>
+                          {new Date(survey.fechaCreacion).toLocaleDateString()}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  No hay encuestas registradas
+                </p>
+              )}
+            </CardContent>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }

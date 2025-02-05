@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Home, ClipboardList, History } from "lucide-react";
+import { UserPlus, Users } from "lucide-react";
 
 export function Nav() {
   return (
@@ -10,20 +10,14 @@ export function Nav() {
           <div className="flex space-x-4 items-center">
             <Link href="/">
               <Button variant="ghost" className="flex items-center gap-2">
-                <Home className="h-5 w-5" />
+                <Users className="h-5 w-5" />
                 Inicio
               </Button>
             </Link>
             <Link href="/register">
               <Button variant="ghost" className="flex items-center gap-2">
-                <ClipboardList className="h-5 w-5" />
-                Nueva Encuesta
-              </Button>
-            </Link>
-            <Link href="/survey-history">
-              <Button variant="ghost" className="flex items-center gap-2">
-                <History className="h-5 w-5" />
-                Historial
+                <UserPlus className="h-5 w-5" />
+                Nuevo Encuestado
               </Button>
             </Link>
           </div>
