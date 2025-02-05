@@ -1,0 +1,87 @@
+import type { Express } from "express";
+import { createServer } from "http";
+import { storage } from "./storage";
+import { insertRespondentSchema, insertSurveySchema, surveyStatus } from "@shared/schema";
+
+export function registerRoutes(app: Express) {
+  const httpServer = createServer(app);
+
+  // Respondent routes
+  app.post("/api/respondents", async (req, res) => {
+    try {
+      const data = insertRespondentSchema.parse(req.body);
+      const respondent = await storage.createRespondent(data);
+      res.json(respondent);
+    } catch (error) {
+      res.status(400).json({ error: "Datos inválidos" });
+    }
+  });
+
+  app.get("/api/respondents/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    const respondent = await storage.getRespondent(id);
+    if (!respondent) {
+      res.status(404).json({ error: "Encuestado no encontrado" });
+      return;
+    }
+    res.json(respondent);
+  });
+
+  // Survey routes
+  app.post("/api/surveys", async (req, res) => {
+    try {
+      const data = insertSurveySchema.parse({
+        ...req.body,
+        estado: surveyStatus.PENDING
+      });
+      const survey = await storage.createSurvey(data);
+      res.json(survey);
+    } catch (error) {
+      res.status(400).json({ error: "Datos inválidos" });
+    }
+  });
+
+  app.get("/api/surveys/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    const survey = await storage.getSurvey(id);
+    if (!survey) {
+      res.status(404).json({ error: "Encuesta no encontrada" });
+      return;
+    }
+    res.json(survey);
+  });
+
+  app.get("/api/respondents/:id/surveys", async (req, res) => {
+    const id = parseInt(req.params.id);
+    const surveys = await storage.getSurveysByRespondent(id);
+    res.json(surveys);
+  });
+
+  app.put("/api/surveys/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const survey = await storage.updateSurvey(id, req.body);
+      res.json(survey);
+    } catch (error) {
+      res.status(400).json({ error: "Error al actualizar la encuesta" });
+    }
+  });
+
+  // Survey Types routes
+  app.get("/api/survey-types", async (_req, res) => {
+    const types = await storage.getSurveyTypes();
+    res.json(types);
+  });
+
+  app.get("/api/survey-types/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    const type = await storage.getSurveyType(id);
+    if (!type) {
+      res.status(404).json({ error: "Tipo de encuesta no encontrado" });
+      return;
+    }
+    res.json(type);
+  });
+
+  return httpServer;
+}
