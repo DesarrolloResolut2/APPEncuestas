@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
-import { type Respondent, type Survey, surveyStatus } from "@shared/schema";
+import { type Respondent, type Survey, type SurveyType, surveyStatus } from "@shared/schema";
 import { Eye, Trash2, AlertTriangle, Download } from "lucide-react";
 import {
   AlertDialog,
@@ -38,6 +38,10 @@ export default function SurveyHistory() {
 
   const { data: respondents, isLoading } = useQuery<RespondentWithSurveys[]>({
     queryKey: ["/api/respondents"],
+  });
+
+  const { data: surveyTypes } = useQuery<SurveyType[]>({
+    queryKey: ["/api/survey-types"],
   });
 
   const deleteRespondentMutation = useMutation({
@@ -117,12 +121,11 @@ export default function SurveyHistory() {
                   <Button
                     variant="outline"
                     onClick={() => {
-                      // Assuming surveyTypes is available in the component's scope.
-                      // You'll need to fetch or provide this data appropriately.
-                      if (surveyTypes) {
+                      if (surveyTypes && respondent.surveys) {
                         generateSurveyDoc(respondent, respondent.surveys, surveyTypes);
                       }
                     }}
+                    disabled={!surveyTypes || !respondent.surveys}
                   >
                     <Download className="h-4 w-4 mr-2" />
                     Descargar Encuestas
@@ -181,7 +184,9 @@ export default function SurveyHistory() {
                   <TableBody>
                     {respondent.surveys.map((survey) => (
                       <TableRow key={survey.id}>
-                        <TableCell className="font-medium">{survey.surveyTypeId}</TableCell>
+                        <TableCell className="font-medium">
+                          {surveyTypes?.find(t => t.id === survey.surveyTypeId)?.nombre}
+                        </TableCell>
                         <TableCell>
                           <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                             survey.estado === surveyStatus.COMPLETED
