@@ -50,6 +50,14 @@ export default function SurveyHistory() {
         description: "El perfil y sus encuestas han sido eliminados correctamente.",
       });
     },
+    onError: (error) => {
+      console.error("Error al eliminar el perfil:", error);
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "No se pudo eliminar el perfil. Por favor, intente nuevamente.",
+      });
+    },
   });
 
   const deleteSurveyMutation = useMutation({
@@ -61,6 +69,14 @@ export default function SurveyHistory() {
       toast({
         title: "Encuesta eliminada",
         description: "La encuesta ha sido eliminada correctamente.",
+      });
+    },
+    onError: (error) => {
+      console.error("Error al eliminar la encuesta:", error);
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "No se pudo eliminar la encuesta. Por favor, intente nuevamente.",
       });
     },
   });
@@ -97,7 +113,7 @@ export default function SurveyHistory() {
                   </p>
                 </div>
                 <div className="flex gap-2">
-                  <Button 
+                  <Button
                     onClick={() => setLocation(`/survey/${respondent.id}`)}
                     variant="outline"
                   >
