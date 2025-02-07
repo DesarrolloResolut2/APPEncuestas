@@ -47,6 +47,8 @@ export async function generateSurveyDoc(
           const surveyType = surveyTypes.find(t => t.id === survey.surveyTypeId);
           if (!surveyType) return [];
 
+          const respuestas = survey.respuestas as Record<string, any>;
+
           return [
             new Paragraph({
               children: [
@@ -65,15 +67,20 @@ export async function generateSurveyDoc(
                 }),
               ],
             }),
-            ...Object.entries(survey.respuestas as Record<string, string | number>).flatMap(([pregunta, respuesta]) => {
-              const campo = surveyType.campos.find(c => c.label === pregunta);
-              if (!campo) return [];
+            // Separador después del título
+            new Paragraph({
+              children: [new TextRun({ text: "\n" })],
+            }),
+            // Iterar sobre los campos del tipo de encuesta
+            ...surveyType.campos.flatMap((campo) => {
+              const respuesta = respuestas[campo.label];
+              if (respuesta === undefined) return [];
 
               return [
                 new Paragraph({
                   children: [
                     new TextRun({
-                      text: `\n${campo.label}`,
+                      text: campo.label,
                       bold: true,
                       size: 24,
                     }),
@@ -87,12 +94,18 @@ export async function generateSurveyDoc(
                     }),
                   ],
                 }),
+                // Espacio entre pregunta y respuesta
+                new Paragraph({
+                  children: [new TextRun({ text: "\n" })],
+                }),
               ];
             }),
+            // Separador entre encuestas
             new Paragraph({
               children: [
                 new TextRun({
-                  text: "\n",
+                  text: "\n-------------------\n",
+                  size: 24,
                 }),
               ],
             }),
