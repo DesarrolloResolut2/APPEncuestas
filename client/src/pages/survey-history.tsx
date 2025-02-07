@@ -25,7 +25,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { toast } from "@/hooks/use-toast";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { generateSurveyDoc } from "@/lib/generateWordDoc";
 
 interface RespondentWithSurveys extends Respondent {
@@ -34,13 +34,12 @@ interface RespondentWithSurveys extends Respondent {
 
 export default function SurveyHistory() {
   const [_, setLocation] = useLocation();
-  const queryClient = useQueryClient();
 
-  const { data: respondents, isLoading } = useQuery<RespondentWithSurveys[]>({
+  const { data: respondents, isLoading: isLoadingRespondents } = useQuery<RespondentWithSurveys[]>({
     queryKey: ["/api/respondents"],
   });
 
-  const { data: surveyTypes } = useQuery<SurveyType[]>({
+  const { data: surveyTypes, isLoading: isLoadingSurveyTypes } = useQuery<SurveyType[]>({
     queryKey: ["/api/survey-types"],
   });
 
@@ -86,6 +85,8 @@ export default function SurveyHistory() {
     },
   });
 
+  const isLoading = isLoadingRespondents || isLoadingSurveyTypes;
+
   if (isLoading) {
     return (
       <div className="space-y-4">
@@ -121,11 +122,10 @@ export default function SurveyHistory() {
                   <Button
                     variant="outline"
                     onClick={() => {
-                      if (surveyTypes && respondent.surveys) {
-                        generateSurveyDoc(respondent, respondent.surveys, surveyTypes);
-                      }
+                      if (!surveyTypes || !respondent.surveys?.length) return;
+                      generateSurveyDoc(respondent, respondent.surveys, surveyTypes);
                     }}
-                    disabled={!surveyTypes || !respondent.surveys}
+                    disabled={!surveyTypes || !respondent.surveys?.length}
                   >
                     <Download className="h-4 w-4 mr-2" />
                     Descargar Encuestas
