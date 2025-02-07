@@ -5,12 +5,14 @@ export interface IStorage {
   getRespondent(id: number): Promise<Respondent | undefined>;
   getRespondents(): Promise<Respondent[]>;
   createRespondent(respondent: InsertRespondent): Promise<Respondent>;
+  deleteRespondent(id: number): Promise<void>;
 
   // Surveys
   getSurvey(id: number): Promise<Survey | undefined>;
   createSurvey(survey: InsertSurvey): Promise<Survey>;
   updateSurvey(id: number, survey: Partial<Survey>): Promise<Survey>;
   getSurveysByRespondent(respondentId: number): Promise<Survey[]>;
+  deleteSurvey(id: number): Promise<void>;
 
   // Survey Types
   getSurveyTypes(): Promise<SurveyType[]>;
@@ -333,6 +335,19 @@ export class MemStorage implements IStorage {
     const newType = { ...type, id };
     this.surveyTypes.set(id, newType);
     return newType;
+  }
+
+  async deleteRespondent(id: number): Promise<void> {
+    // Primero eliminamos todas las encuestas asociadas
+    const surveys = await this.getSurveysByRespondent(id);
+    for (const survey of surveys) {
+      await this.deleteSurvey(survey.id);
+    }
+    this.respondents.delete(id);
+  }
+
+  async deleteSurvey(id: number): Promise<void> {
+    this.surveys.delete(id);
   }
 }
 

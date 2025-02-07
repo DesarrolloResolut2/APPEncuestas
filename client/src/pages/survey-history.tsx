@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Table,
   TableBody,
@@ -12,7 +12,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { type Respondent, type Survey, surveyStatus } from "@shared/schema";
-import { Eye } from "lucide-react";
+import { Eye, Trash2, AlertTriangle } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { toast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 interface RespondentWithSurveys extends Respondent {
   surveys: Survey[];
@@ -20,8 +33,38 @@ interface RespondentWithSurveys extends Respondent {
 
 export default function SurveyHistory() {
   const [_, setLocation] = useLocation();
+  const queryClient = useQueryClient();
+
   const { data: respondents, isLoading } = useQuery<RespondentWithSurveys[]>({
     queryKey: ["/api/respondents"],
+  });
+
+  const deleteRespondentMutation = useMutation({
+    mutationFn: (id: number) =>
+      apiRequest(`/api/respondents/${id}`, {
+        method: "DELETE",
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/respondents"] });
+      toast({
+        title: "Perfil eliminado",
+        description: "El perfil y sus encuestas han sido eliminados correctamente.",
+      });
+    },
+  });
+
+  const deleteSurveyMutation = useMutation({
+    mutationFn: (id: number) =>
+      apiRequest(`/api/surveys/${id}`, {
+        method: "DELETE",
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/respondents"] });
+      toast({
+        title: "Encuesta eliminada",
+        description: "La encuesta ha sido eliminada correctamente.",
+      });
+    },
   });
 
   if (isLoading) {
@@ -36,34 +79,63 @@ export default function SurveyHistory() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold mb-2">Perfiles de Encuestados</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-3xl font-bold mb-2">Perfiles de Encuestados</h1>
+        <p className="text-muted-foreground text-lg">
           Visualice todos los encuestados registrados y sus encuestas
         </p>
       </div>
 
       <div className="grid gap-6">
         {respondents?.map((respondent) => (
-          <Card key={respondent.id}>
+          <Card key={respondent.id} className="hover:shadow-lg transition-shadow">
             <CardContent className="pt-6">
               <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h2 className="text-xl font-semibold">
+                <div className="space-y-1">
+                  <h2 className="text-2xl font-semibold">
                     {respondent.nombre} {respondent.apellidos}
                   </h2>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-muted-foreground">
                     {respondent.organizacion} - {respondent.trabajo}
                   </p>
                 </div>
-                <Button 
-                  onClick={() => setLocation(`/survey/${respondent.id}`)}
-                  variant="outline"
-                >
-                  Nueva Encuesta
-                </Button>
+                <div className="flex gap-2">
+                  <Button 
+                    onClick={() => setLocation(`/survey/${respondent.id}`)}
+                    variant="outline"
+                  >
+                    Nueva Encuesta
+                  </Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button variant="destructive" size="icon">
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle className="flex items-center gap-2">
+                          <AlertTriangle className="h-5 w-5 text-destructive" />
+                          Eliminar Perfil
+                        </AlertDialogTitle>
+                        <AlertDialogDescription>
+                          ¿Está seguro de que desea eliminar este perfil? Esta acción eliminará todas las encuestas asociadas y no se puede deshacer.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                        <AlertDialogAction
+                          onClick={() => deleteRespondentMutation.mutate(respondent.id)}
+                          className="bg-destructive hover:bg-destructive/90"
+                        >
+                          Eliminar
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                </div>
               </div>
 
-              <div className="text-sm mb-4">
+              <div className="text-sm mb-4 space-y-1">
                 <p>Email: {respondent.email}</p>
                 <p>Teléfono: {respondent.telefono}</p>
               </div>
@@ -81,30 +153,67 @@ export default function SurveyHistory() {
                   <TableBody>
                     {respondent.surveys.map((survey) => (
                       <TableRow key={survey.id}>
-                        <TableCell>{survey.surveyTypeId}</TableCell>
+                        <TableCell className="font-medium">{survey.surveyTypeId}</TableCell>
                         <TableCell>
-                          {survey.estado === surveyStatus.COMPLETED ? 'Completada' : 'Pendiente'}
+                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                            survey.estado === surveyStatus.COMPLETED
+                              ? 'bg-green-100 text-green-800'
+                              : 'bg-yellow-100 text-yellow-800'
+                          }`}>
+                            {survey.estado === surveyStatus.COMPLETED ? 'Completada' : 'Pendiente'}
+                          </span>
                         </TableCell>
                         <TableCell>
                           {new Date(survey.fechaCreacion).toLocaleDateString()}
                         </TableCell>
                         <TableCell className="text-right">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="h-8 w-8 p-0"
-                            onClick={() => setLocation(`/survey-results/${survey.id}`)}
-                          >
-                            <Eye className="h-4 w-4" />
-                            <span className="sr-only">Ver resultados</span>
-                          </Button>
+                          <div className="flex justify-end gap-2">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => setLocation(`/survey-results/${survey.id}`)}
+                            >
+                              <Eye className="h-4 w-4" />
+                            </Button>
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="text-destructive hover:text-destructive"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle className="flex items-center gap-2">
+                                    <AlertTriangle className="h-5 w-5 text-destructive" />
+                                    Eliminar Encuesta
+                                  </AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    ¿Está seguro de que desea eliminar esta encuesta? Esta acción no se puede deshacer.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                                  <AlertDialogAction
+                                    onClick={() => deleteSurveyMutation.mutate(survey.id)}
+                                    className="bg-destructive hover:bg-destructive/90"
+                                  >
+                                    Eliminar
+                                  </AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
+                          </div>
                         </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
                 </Table>
               ) : (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground text-center py-4">
                   No hay encuestas registradas
                 </p>
               )}
