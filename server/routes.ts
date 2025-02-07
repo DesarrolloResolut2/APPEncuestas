@@ -13,7 +13,8 @@ export function registerRoutes(app: Express) {
       const respondent = await storage.createRespondent(data);
       res.json(respondent);
     } catch (error) {
-      res.status(400).json({ error: "Datos inválidos" });
+      console.error("Error creating respondent:", error);
+      res.status(400).json({ error: "Datos inválidos", details: error.message });
     }
   });
 

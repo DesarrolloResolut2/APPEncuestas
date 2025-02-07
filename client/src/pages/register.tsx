@@ -35,8 +35,9 @@ export default function Register() {
 
   const mutation = useMutation({
     mutationFn: async (data: InsertRespondent) => {
-      const res = await apiRequest("POST", "/api/respondents", data);
-      return res.json();
+      const response = await apiRequest("/api/respondents", "POST", data);
+      const result = await response.json();
+      return result;
     },
     onSuccess: (data) => {
       toast({
