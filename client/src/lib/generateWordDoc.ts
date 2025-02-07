@@ -1,4 +1,4 @@
-import { Document, Paragraph, TextRun } from "docx";
+import { Document, Paragraph, TextRun, Packer } from "docx";
 import { saveAs } from "file-saver";
 import type { Survey, SurveyType, Respondent } from "@shared/schema";
 
@@ -65,7 +65,7 @@ export async function generateSurveyDoc(
                 }),
               ],
             }),
-            ...Object.entries(survey.respuestas).flatMap(([pregunta, respuesta]) => {
+            ...Object.entries(survey.respuestas as Record<string, string | number>).flatMap(([pregunta, respuesta]) => {
               const campo = surveyType.campos.find(c => c.label === pregunta);
               if (!campo) return [];
 
@@ -102,6 +102,6 @@ export async function generateSurveyDoc(
     }],
   });
 
-  const blob = await doc.save("blob");
+  const blob = await Packer.toBlob(doc);
   saveAs(blob, `encuestas_${respondent.nombre}_${respondent.apellidos}.docx`);
 }
