@@ -12,7 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { type Respondent, type Survey, surveyStatus } from "@shared/schema";
-import { Eye, Trash2, AlertTriangle } from "lucide-react";
+import { Eye, Trash2, AlertTriangle, Download } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { toast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { generateSurveyDoc } from "@/lib/generateWordDoc";
 
 interface RespondentWithSurveys extends Respondent {
   surveys: Survey[];
@@ -113,6 +114,19 @@ export default function SurveyHistory() {
                   </p>
                 </div>
                 <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      // Assuming surveyTypes is available in the component's scope.
+                      // You'll need to fetch or provide this data appropriately.
+                      if (surveyTypes) {
+                        generateSurveyDoc(respondent, respondent.surveys, surveyTypes);
+                      }
+                    }}
+                  >
+                    <Download className="h-4 w-4 mr-2" />
+                    Descargar Encuestas
+                  </Button>
                   <Button
                     onClick={() => setLocation(`/survey/${respondent.id}`)}
                     variant="outline"

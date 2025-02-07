@@ -27,13 +27,39 @@ export class MemStorage implements IStorage {
   private currentId: { [key: string]: number };
 
   constructor() {
-    this.respondents = new Map();
-    this.surveys = new Map();
-    this.surveyTypes = new Map();
-    this.currentId = { respondents: 1, surveys: 1, surveyTypes: 1 };
+    // Intentar cargar datos del localStorage
+    const savedData = this.loadFromStorage();
 
-    // Add default survey types
+    this.respondents = new Map(savedData.respondents || []);
+    this.surveys = new Map(savedData.surveys || []);
+    this.surveyTypes = new Map();
+    this.currentId = savedData.currentId || { respondents: 1, surveys: 1, surveyTypes: 1 };
+
+    // Inicializar tipos de encuesta
     this.initializeSurveyTypes();
+  }
+
+  private saveToStorage() {
+    const data = {
+      respondents: Array.from(this.respondents.entries()),
+      surveys: Array.from(this.surveys.entries()),
+      currentId: this.currentId
+    };
+    try {
+      localStorage.setItem('surveyAppData', JSON.stringify(data));
+    } catch (error) {
+      console.error('Error saving to localStorage:', error);
+    }
+  }
+
+  private loadFromStorage() {
+    try {
+      const savedData = localStorage.getItem('surveyAppData');
+      return savedData ? JSON.parse(savedData) : {};
+    } catch (error) {
+      console.error('Error loading from localStorage:', error);
+      return {};
+    }
   }
 
   private initializeSurveyTypes() {
@@ -285,6 +311,7 @@ export class MemStorage implements IStorage {
     const id = this.currentId.respondents++;
     const newRespondent = { ...respondent, id };
     this.respondents.set(id, newRespondent);
+    this.saveToStorage();
     return newRespondent;
   }
 
@@ -301,6 +328,7 @@ export class MemStorage implements IStorage {
       fechaActualizacion: new Date()
     };
     this.surveys.set(id, newSurvey);
+    this.saveToStorage();
     return newSurvey;
   }
 
@@ -314,6 +342,7 @@ export class MemStorage implements IStorage {
       fechaActualizacion: new Date()
     };
     this.surveys.set(id, updatedSurvey);
+    this.saveToStorage();
     return updatedSurvey;
   }
 
@@ -334,21 +363,34 @@ export class MemStorage implements IStorage {
     const id = this.currentId.surveyTypes++;
     const newType = { ...type, id };
     this.surveyTypes.set(id, newType);
+    this.saveToStorage();
     return newType;
   }
 
   async deleteRespondent(id: number): Promise<void> {
-    // Primero eliminamos todas las encuestas asociadas
     const surveys = await this.getSurveysByRespondent(id);
     for (const survey of surveys) {
       await this.deleteSurvey(survey.id);
     }
     this.respondents.delete(id);
+    this.saveToStorage();
   }
 
   async deleteSurvey(id: number): Promise<void> {
     this.surveys.delete(id);
+    this.saveToStorage();
   }
 }
 
-export const storage = new MemStorage();
+// Create a single instance
+let storage: IStorage;
+
+// Check if we're in a browser environment
+if (typeof window !== 'undefined') {
+  storage = new MemStorage();
+} else {
+  // Server-side storage
+  storage = new MemStorage();
+}
+
+export { storage };
