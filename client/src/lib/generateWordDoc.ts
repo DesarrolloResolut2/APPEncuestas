@@ -50,6 +50,7 @@ export async function generateSurveyDoc(
           const respuestas = survey.respuestas as Record<string, any>;
 
           return [
+            // Título de la encuesta
             new Paragraph({
               children: [
                 new TextRun({
@@ -59,6 +60,16 @@ export async function generateSurveyDoc(
                 }),
               ],
             }),
+            // Descripción de la encuesta (si existe)
+            surveyType.descripcion ? new Paragraph({
+              children: [
+                new TextRun({
+                  text: surveyType.descripcion,
+                  size: 24,
+                  italics: true,
+                }),
+              ],
+            }) : null,
             new Paragraph({
               children: [
                 new TextRun({
@@ -67,16 +78,17 @@ export async function generateSurveyDoc(
                 }),
               ],
             }),
-            // Separador después del título
+            // Espacio después de la información de la encuesta
             new Paragraph({
               children: [new TextRun({ text: "\n" })],
             }),
-            // Iterar sobre los campos del tipo de encuesta
+            // Preguntas y respuestas
             ...surveyType.campos.flatMap((campo) => {
               const respuesta = respuestas[campo.label];
               if (respuesta === undefined) return [];
 
               return [
+                // Título de la pregunta
                 new Paragraph({
                   children: [
                     new TextRun({
@@ -86,6 +98,17 @@ export async function generateSurveyDoc(
                     }),
                   ],
                 }),
+                // Descripción de la pregunta
+                campo.descripcion ? new Paragraph({
+                  children: [
+                    new TextRun({
+                      text: campo.descripcion,
+                      size: 24,
+                      italics: true,
+                    }),
+                  ],
+                }) : null,
+                // Respuesta
                 new Paragraph({
                   children: [
                     new TextRun({
@@ -94,11 +117,11 @@ export async function generateSurveyDoc(
                     }),
                   ],
                 }),
-                // Espacio entre pregunta y respuesta
+                // Espacio entre preguntas
                 new Paragraph({
                   children: [new TextRun({ text: "\n" })],
                 }),
-              ];
+              ].filter(Boolean); // Eliminar los elementos null
             }),
             // Separador entre encuestas
             new Paragraph({
@@ -109,7 +132,7 @@ export async function generateSurveyDoc(
                 }),
               ],
             }),
-          ];
+          ].filter(Boolean); // Eliminar los elementos null
         }),
       ],
     }],
