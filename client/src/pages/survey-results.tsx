@@ -12,40 +12,41 @@ interface BFIDimension {
 }
 
 function calculateBFIScores(respuestas: Record<string, number>): BFIDimension[] {
-  // Recodificar ítems invertidos (2,4,6,8,10)
+  // Recodificar ítems invertidos (1,3,5,7,9)
   const recodedResponses = { ...respuestas };
+  // Recodificar los ítems invertidos (índices pares)
   [1, 3, 5, 7, 9].forEach(index => {
-    const key = index.toString();
+    const key = (index - 1).toString(); // Convertir a índice base 0
     if (recodedResponses[key] !== undefined) {
       recodedResponses[key] = 6 - recodedResponses[key];
     }
   });
 
-  // Calcular dimensiones sumando los pares de ítems (original + recodificado)
+  // Calcular dimensiones usando los pares correspondientes
   const dimensions: BFIDimension[] = [
     {
       name: "Extraversión",
-      score: (respuestas["0"] + recodedResponses["1"]) / 2,
+      score: (recodedResponses["0"] + respuestas["1"]) / 2,
       description: "Tendencia a buscar estimulación y compañía de otros"
     },
     {
       name: "Amabilidad",
-      score: (respuestas["2"] + recodedResponses["3"]) / 2,
+      score: (recodedResponses["2"] + respuestas["3"]) / 2,
       description: "Tendencia a ser compasivo y cooperativo"
     },
     {
       name: "Responsabilidad",
-      score: (respuestas["4"] + recodedResponses["5"]) / 2,
+      score: (recodedResponses["4"] + respuestas["5"]) / 2,
       description: "Tendencia a mostrar autodisciplina y orientación a objetivos"
     },
     {
       name: "Neuroticismo",
-      score: (respuestas["6"] + recodedResponses["7"]) / 2,
+      score: (recodedResponses["6"] + respuestas["7"]) / 2,
       description: "Tendencia a experimentar emociones negativas fácilmente"
     },
     {
       name: "Apertura",
-      score: (respuestas["8"] + recodedResponses["9"]) / 2,
+      score: (recodedResponses["8"] + respuestas["9"]) / 2,
       description: "Tendencia a apreciar nuevas experiencias y curiosidad"
     }
   ];
