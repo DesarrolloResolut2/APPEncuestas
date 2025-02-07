@@ -60,8 +60,8 @@ export async function generateSurveyDoc(
                 }),
               ],
             }),
-            // Descripción de la encuesta (si existe)
-            surveyType.descripcion ? new Paragraph({
+            // Descripción de la encuesta
+            new Paragraph({
               children: [
                 new TextRun({
                   text: surveyType.descripcion,
@@ -69,7 +69,7 @@ export async function generateSurveyDoc(
                   italics: true,
                 }),
               ],
-            }) : null,
+            }),
             new Paragraph({
               children: [
                 new TextRun({
@@ -83,9 +83,9 @@ export async function generateSurveyDoc(
               children: [new TextRun({ text: "\n" })],
             }),
             // Preguntas y respuestas
-            ...surveyType.campos.flatMap((campo) => {
-              const respuesta = respuestas[campo.label];
-              if (respuesta === undefined) return [];
+            ...surveyType.campos.map((campo, index) => {
+              // Intentar obtener la respuesta por label o por índice
+              const respuesta = respuestas[campo.label] || respuestas[index.toString()];
 
               return [
                 // Título de la pregunta
@@ -98,21 +98,11 @@ export async function generateSurveyDoc(
                     }),
                   ],
                 }),
-                // Descripción de la pregunta
-                campo.descripcion ? new Paragraph({
-                  children: [
-                    new TextRun({
-                      text: campo.descripcion,
-                      size: 24,
-                      italics: true,
-                    }),
-                  ],
-                }) : null,
                 // Respuesta
                 new Paragraph({
                   children: [
                     new TextRun({
-                      text: respuesta.toString(),
+                      text: respuesta?.toString() || "Sin respuesta",
                       size: 24,
                     }),
                   ],
@@ -121,8 +111,8 @@ export async function generateSurveyDoc(
                 new Paragraph({
                   children: [new TextRun({ text: "\n" })],
                 }),
-              ].filter(Boolean); // Eliminar los elementos null
-            }),
+              ];
+            }).flat(),
             // Separador entre encuestas
             new Paragraph({
               children: [
@@ -132,7 +122,7 @@ export async function generateSurveyDoc(
                 }),
               ],
             }),
-          ].filter(Boolean); // Eliminar los elementos null
+          ];
         }),
       ],
     }],

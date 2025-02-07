@@ -32,13 +32,19 @@ export default function SurveyForm() {
 
   const onSubmit = async (data: FormData) => {
     try {
+      // Crear un objeto de respuestas usando los labels como claves
+      const respuestas = surveyType?.campos.reduce((acc, campo, index) => {
+        acc[campo.label] = data.respuestas[index];
+        return acc;
+      }, {} as Record<string, string | number>);
+
       const response = await fetch("/api/surveys", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           respondentId: parseInt(respondentId!),
           surveyTypeId: parseInt(typeId!),
-          respuestas: data.respuestas,
+          respuestas,
           estado: surveyStatus.COMPLETED 
         }),
       });
