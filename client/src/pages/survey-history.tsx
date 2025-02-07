@@ -41,7 +41,7 @@ export default function SurveyHistory() {
 
   const deleteRespondentMutation = useMutation({
     mutationFn: async (id: number) => {
-      await apiRequest(`/api/respondents/${id}`, 'DELETE');
+      await apiRequest(`/api/respondents/${id}`, "DELETE");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/respondents"] });
@@ -54,7 +54,7 @@ export default function SurveyHistory() {
 
   const deleteSurveyMutation = useMutation({
     mutationFn: async (id: number) => {
-      await apiRequest(`/api/surveys/${id}`, 'DELETE');
+      await apiRequest(`/api/surveys/${id}`, "DELETE");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/respondents"] });
