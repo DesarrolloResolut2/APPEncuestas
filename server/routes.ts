@@ -42,6 +42,23 @@ export function registerRoutes(app: Express) {
     res.json(respondentsWithSurveys);
   });
 
+  // Agregar ruta DELETE para respondents
+  app.delete("/api/respondents/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      // Primero eliminar todas las encuestas asociadas
+      const surveys = await storage.getSurveysByRespondent(id);
+      for (const survey of surveys) {
+        await storage.deleteSurvey(survey.id);
+      }
+      // Luego eliminar el respondent
+      await storage.deleteRespondent(id);
+      res.status(204).end();
+    } catch (error) {
+      res.status(500).json({ error: "Error al eliminar el encuestado" });
+    }
+  });
+
   // Survey routes
   app.post("/api/surveys", async (req, res) => {
     try {
@@ -70,6 +87,17 @@ export function registerRoutes(app: Express) {
     const id = parseInt(req.params.id);
     const surveys = await storage.getSurveysByRespondent(id);
     res.json(surveys);
+  });
+
+  // Agregar ruta DELETE para surveys
+  app.delete("/api/surveys/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteSurvey(id);
+      res.status(204).end();
+    } catch (error) {
+      res.status(500).json({ error: "Error al eliminar la encuesta" });
+    }
   });
 
   app.put("/api/surveys/:id", async (req, res) => {
