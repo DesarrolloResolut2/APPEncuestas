@@ -326,6 +326,7 @@ export class DatabaseStorage implements IStorage {
           nombre: "Encuesta para Comunidades Locales",
           descripcion: "Identificar las principales necesidades, recursos y expectativas de la comunidad respecto a los CIT.",
           campos: [
+            // Sección 1: Información General
             {
               tipo: "select",
               label: "Ubicación geográfica",
@@ -350,6 +351,7 @@ export class DatabaseStorage implements IStorage {
               required: true,
               options: ["Desempleado/a", "Empleado/a", "Emprendedor/a", "Trabajador/a informal", "Estudiante", "Jubilado/a"]
             },
+            // Sección 2: Diagnóstico Territorial
             {
               tipo: "multiple",
               label: "¿Cuáles considera que son los tres principales problemas de su comunidad?",
@@ -361,36 +363,37 @@ export class DatabaseStorage implements IStorage {
                 "Falta de infraestructuras (caminos, electricidad, agua potable)",
                 "Problemas medioambientales",
                 "Escasa oferta cultural y recreativa",
-                "Baja participación ciudadana"
+                "Baja participación ciudadana",
+                "Otro"
               ]
             },
             {
               tipo: "rating",
-              label: "Transporte público",
+              label: "Calidad del Transporte público",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "Salud",
+              label: "Calidad de Salud",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "Educación",
+              label: "Calidad de Educación",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "Internet y conectividad",
+              label: "Calidad de Internet y conectividad",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "Seguridad ciudadana",
+              label: "Calidad de Seguridad ciudadana",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
@@ -399,6 +402,38 @@ export class DatabaseStorage implements IStorage {
               label: "¿Cómo calificaría el nivel de emprendimiento en su comunidad?",
               required: true,
               options: ["Muy bajo", "Bajo", "Medio", "Alto", "Muy alto"]
+            },
+            // Sección 3: Participación Ciudadana y Vinculación con el CIT
+            {
+              tipo: "select",
+              label: "¿Ha participado en iniciativas comunitarias o de desarrollo territorial?",
+              required: true,
+              options: ["Sí", "No"]
+            },
+            {
+              tipo: "multiple",
+              label: "Si respondió \"Sí\", indique en cuáles ha participado",
+              required: false,
+              options: [
+                "Cooperativas",
+                "Asociaciones vecinales",
+                "Proyectos de economía circular",
+                "Voluntariado ambiental",
+                "Otro"
+              ]
+            },
+            {
+              tipo: "multiple",
+              label: "¿Le gustaría participar en actividades del CIT?",
+              required: true,
+              options: [
+                "Talleres de formación",
+                "Programas de emprendimiento",
+                "Espacios de coworking",
+                "Proyectos de sostenibilidad",
+                "Innovación tecnológica",
+                "Desarrollo cultural"
+              ]
             }
           ]
         },
