@@ -2,96 +2,96 @@
 // import { db } from "./db";
 // import { eq } from "drizzle-orm";
 // import type { Respondent, InsertRespondent, Survey, InsertSurvey, SurveyType, InsertSurveyType } from "@shared/schema";
-
+//
 // export interface IStorage {
 //   // Respondents
 //   getRespondent(id: number): Promise<Respondent | undefined>;
 //   getRespondents(): Promise<Respondent[]>;
 //   createRespondent(respondent: InsertRespondent): Promise<Respondent>;
 //   deleteRespondent(id: number): Promise<void>;
-
+//
 //   // Surveys
 //   getSurvey(id: number): Promise<Survey | undefined>;
 //   createSurvey(survey: InsertSurvey): Promise<Survey>;
 //   updateSurvey(id: number, survey: Partial<Survey>): Promise<Survey>;
 //   getSurveysByRespondent(respondentId: number): Promise<Survey[]>;
 //   deleteSurvey(id: number): Promise<void>;
-
+//
 //   // Survey Types
 //   getSurveyTypes(): Promise<SurveyType[]>;
 //   getSurveyType(id: number): Promise<SurveyType | undefined>;
 //   createSurveyType(type: InsertSurveyType): Promise<SurveyType>;
 //   updateSurveyType(id: number, type: Partial<SurveyType>): Promise<SurveyType>;
 // }
-
+//
 // export class DatabaseStorage implements IStorage {
 //   async getRespondents(): Promise<Respondent[]> {
 //     return await db.select().from(respondents);
 //   }
-
+//
 //   async getRespondent(id: number): Promise<Respondent | undefined> {
 //     const [respondent] = await db.select().from(respondents).where(eq(respondents.id, id));
 //     return respondent;
 //   }
-
+//
 //   async createRespondent(respondent: InsertRespondent): Promise<Respondent> {
 //     const [newRespondent] = await db.insert(respondents).values(respondent).returning();
 //     return newRespondent;
 //   }
-
+//
 //   async getSurvey(id: number): Promise<Survey | undefined> {
 //     const [survey] = await db.select().from(surveys).where(eq(surveys.id, id));
 //     return survey;
 //   }
-
+//
 //   async createSurvey(survey: InsertSurvey): Promise<Survey> {
 //     const [newSurvey] = await db.insert(surveys).values(survey).returning();
 //     return newSurvey;
 //   }
-
+//
 //   async updateSurvey(id: number, update: Partial<Survey>): Promise<Survey> {
 //     const [updatedSurvey] = await db
 //       .update(surveys)
 //       .set(update)
 //       .where(eq(surveys.id, id))
 //       .returning();
-
+//
 //     if (!updatedSurvey) {
 //       throw new Error("Survey not found");
 //     }
-
+//
 //     return updatedSurvey;
 //   }
-
+//
 //   async getSurveysByRespondent(respondentId: number): Promise<Survey[]> {
 //     return await db.select().from(surveys).where(eq(surveys.respondentId, respondentId));
 //   }
-
+//
 //   async getSurveyTypes(): Promise<SurveyType[]> {
 //     return await db.select().from(surveyTypes);
 //   }
-
+//
 //   async getSurveyType(id: number): Promise<SurveyType | undefined> {
 //     const [type] = await db.select().from(surveyTypes).where(eq(surveyTypes.id, id));
 //     return type;
 //   }
-
+//
 //   async createSurveyType(type: InsertSurveyType): Promise<SurveyType> {
 //     const [newType] = await db.insert(surveyTypes).values(type).returning();
 //     return newType;
 //   }
-
+//
 //   async deleteRespondent(id: number): Promise<void> {
 //     // Primero eliminamos todas las encuestas asociadas
 //     await db.delete(surveys).where(eq(surveys.respondentId, id));
 //     // Luego eliminamos el respondent
 //     await db.delete(respondents).where(eq(respondents.id, id));
 //   }
-
+//
 //   async deleteSurvey(id: number): Promise<void> {
 //     await db.delete(surveys).where(eq(surveys.id, id));
 //   }
-
+//
 //   async initializeSurveyTypes(): Promise<void> {
 //     const existingTypes = await this.getSurveyTypes();
 //     if (existingTypes.length === 0) {
@@ -377,6 +377,34 @@
 //                 "Innovación en procesos productivos",
 //                 "Digitalización"
 //               ]
+//             },
+//             {
+//               tipo: "select",
+//               label: "¿Le interesaría colaborar con el CIT en proyectos de innovación?",
+//               required: true,
+//               options: ["Sí", "No"]
+//             },
+//             {
+//               tipo: "multiple",
+//               label: "Si respondió 'Sí', indique en qué aspectos:",
+//               required: true,
+//               options: [
+//                 "Investigación y desarrollo",
+//                 "Digitalización y modernización",
+//                 "Formación y capacitación",
+//                 "Financiación de proyectos"
+//               ]
+//             },
+//             {
+//               tipo: "multiple",
+//               label: "¿Qué tipo de infraestructura o servicios debería ofrecer el CIT para apoyar su sector? (Marque hasta 3 opciones)",
+//               required: true,
+//               options: [
+//                 "Espacios de coworking o incubadoras",
+//                 "Acceso a redes de inversión",
+//                 "Conectividad digital avanzada",
+//                 "Programas de formación empresarial"
+//               ]
 //             }
 //           ]
 //         },
@@ -596,33 +624,33 @@
 //           ]
 //         }
 //       ];
-
+//
 //       for (const type of defaultTypes) {
 //         await this.createSurveyType(type);
 //       }
 //     }
 //   }
+//
 //   async updateSurveyType(id: number, update: Partial<SurveyType>): Promise<SurveyType> {
 //     const [updatedType] = await db
 //       .update(surveyTypes)
 //       .set(update)
 //       .where(eq(surveyTypes.id, id))
 //       .returning();
-
+//
 //     if (!updatedType) {
 //       throw new Error("Survey type not found");
 //     }
-
+//
 //     return updatedType;
 //   }
 // }
-
+//
 // // Create a single instance
 // export const storage = new DatabaseStorage();
-
+//
 // // Initialize survey types
 // storage.initializeSurveyTypes().catch(console.error);
-
 
 import { respondents, surveys, surveyTypes } from "@shared/schema";
 import { db } from "./db";
@@ -1103,8 +1131,7 @@ export class DatabaseStorage implements IStorage {
             },
             {
               tipo: "multiple",
-              label:
-                "Si respondió 'Sí', indique en qué aspectos:",
+              label: "Si respondió 'Sí', indique en qué aspectos:",
               required: true,
               options: [
                 "Investigación y desarrollo",
@@ -1238,8 +1265,7 @@ export class DatabaseStorage implements IStorage {
             },
             {
               tipo: "multiple",
-              label:
-                "Si respondió 'Sí', indique en qué áreas",
+              label: "Si respondió 'Sí', indique en qué áreas",
               required: false,
               options: [
                 "Proyectos ambientales",
