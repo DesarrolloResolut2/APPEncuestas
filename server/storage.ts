@@ -644,6 +644,100 @@ export class DatabaseStorage implements IStorage {
               ]
             }
           ]
+        },
+        {
+          nombre: "Evaluación de Capacidades y Recursos",
+          descripcion: "Identificar las capacidades y recursos disponibles en el territorio para el desarrollo de iniciativas de innovación.",
+          campos: [
+            {
+              tipo: "select",
+              label: "Nivel de desarrollo digital del territorio",
+              required: true,
+              options: [
+                "Muy bajo",
+                "Bajo",
+                "Medio",
+                "Alto",
+                "Muy alto"
+              ]
+            },
+            {
+              tipo: "multiple",
+              label: "Recursos territoriales disponibles",
+              required: true,
+              options: [
+                "Espacios de coworking",
+                "Centros de formación",
+                "Laboratorios de innovación",
+                "Infraestructura digital",
+                "Centros de investigación"
+              ]
+            },
+            {
+              tipo: "text",
+              label: "¿Qué iniciativas de innovación territorial se han desarrollado en los últimos años?",
+              required: true
+            },
+            {
+              tipo: "multiple",
+              label: "Principales fortalezas del territorio",
+              required: true,
+              options: [
+                "Capital humano cualificado",
+                "Recursos naturales",
+                "Tejido empresarial innovador",
+                "Instituciones de conocimiento",
+                "Redes de colaboración"
+              ]
+            }
+          ]
+        },
+        {
+          nombre: "Evaluación de Sostenibilidad y Adaptación al Cambio Climático",
+          descripcion: "Analizar las iniciativas y capacidades territoriales en materia de sostenibilidad y adaptación al cambio climático.",
+          campos: [
+            {
+              tipo: "multiple",
+              label: "Iniciativas de sostenibilidad implementadas",
+              required: true,
+              options: [
+                "Energías renovables",
+                "Gestión de residuos",
+                "Movilidad sostenible",
+                "Economía circular",
+                "Conservación biodiversidad"
+              ]
+            },
+            {
+              tipo: "select",
+              label: "Nivel de vulnerabilidad al cambio climático",
+              required: true,
+              options: [
+                "Muy bajo",
+                "Bajo",
+                "Medio",
+                "Alto",
+                "Muy alto"
+              ]
+            },
+            {
+              tipo: "text",
+              label: "¿Qué medidas de adaptación al cambio climático se han implementado?",
+              required: true
+            },
+            {
+              tipo: "multiple",
+              label: "Áreas prioritarias para la sostenibilidad",
+              required: true,
+              options: [
+                "Eficiencia energética",
+                "Gestión del agua",
+                "Biodiversidad",
+                "Residuos",
+                "Educación ambiental"
+              ]
+            }
+          ]
         }
       ];
 
