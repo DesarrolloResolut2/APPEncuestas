@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -9,6 +10,8 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { type SurveyType, type SurveyField, surveyFieldSchema } from "@shared/schema";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
 
 interface FormData {
   nombre: string;
@@ -27,11 +30,21 @@ export default function SurveyTypeEditor() {
 
   const form = useForm<FormData>({
     defaultValues: {
-      nombre: surveyType?.nombre || "",
-      descripcion: surveyType?.descripcion || "",
-      campos: surveyType?.campos || []
+      nombre: "",
+      descripcion: "",
+      campos: []
     }
   });
+
+  useEffect(() => {
+    if (surveyType) {
+      form.reset({
+        nombre: surveyType.nombre,
+        descripcion: surveyType.descripcion,
+        campos: surveyType.campos
+      });
+    }
+  }, [surveyType, form]);
 
   const onSubmit = async (data: FormData) => {
     try {
@@ -67,7 +80,8 @@ export default function SurveyTypeEditor() {
         tipo: "text",
         label: "",
         required: true,
-        options: []
+        options: [],
+        metadata: {}
       }
     ]);
   };
@@ -77,6 +91,12 @@ export default function SurveyTypeEditor() {
     form.setValue("campos", campos.filter((_, i) => i !== index));
   };
 
+  const updateField = (index: number, field: Partial<SurveyField>) => {
+    const campos = form.getValues("campos");
+    campos[index] = { ...campos[index], ...field };
+    form.setValue("campos", [...campos]);
+  };
+
   if (isLoading) {
     return <div>Cargando...</div>;
   }
@@ -84,6 +104,8 @@ export default function SurveyTypeEditor() {
   if (!surveyType) {
     return <div>Tipo de encuesta no encontrado</div>;
   }
+
+  const isBFISurvey = surveyType.nombre.includes("BFI-10");
 
   return (
     <div className="space-y-6">
@@ -102,7 +124,7 @@ export default function SurveyTypeEditor() {
                   required
                 />
               </div>
-              
+
               <div>
                 <Label htmlFor="descripcion">Descripción</Label>
                 <Textarea
@@ -130,14 +152,15 @@ export default function SurveyTypeEditor() {
 
                     <div className="grid gap-4">
                       <div>
-                        <Label>Tipo</Label>
+                        <Label>Tipo de Campo</Label>
                         <Select
-                          defaultValue={campo.tipo}
-                          onValueChange={(value) => {
-                            const campos = form.getValues("campos");
-                            campos[index].tipo = value as "text" | "select" | "rating" | "multiple";
-                            form.setValue("campos", campos);
-                          }}
+                          value={campo.tipo}
+                          onValueChange={(value) => 
+                            updateField(index, { 
+                              tipo: value as "text" | "select" | "rating" | "multiple",
+                              options: value === "rating" ? [1, 2, 3, 4, 5] : []
+                            })
+                          }
                         >
                           <SelectTrigger>
                             <SelectValue />
@@ -152,17 +175,84 @@ export default function SurveyTypeEditor() {
                       </div>
 
                       <div>
-                        <Label>Etiqueta</Label>
+                        <Label>Pregunta</Label>
                         <Input
                           value={campo.label}
-                          onChange={(e) => {
-                            const campos = form.getValues("campos");
-                            campos[index].label = e.target.value;
-                            form.setValue("campos", campos);
-                          }}
+                          onChange={(e) => updateField(index, { label: e.target.value })}
                           required
                         />
                       </div>
+
+                      <div className="flex items-center space-x-2">
+                        <Switch
+                          id={`required-${index}`}
+                          checked={campo.required}
+                          onCheckedChange={(checked) => 
+                            updateField(index, { required: checked })
+                          }
+                        />
+                        <Label htmlFor={`required-${index}`}>Campo requerido</Label>
+                      </div>
+
+                      {(campo.tipo === "select" || campo.tipo === "multiple") && (
+                        <div>
+                          <Label>Opciones (separadas por coma)</Label>
+                          <Input
+                            value={campo.options?.join(", ") || ""}
+                            onChange={(e) => 
+                              updateField(index, { 
+                                options: e.target.value.split(",").map(o => o.trim())
+                              })
+                            }
+                          />
+                        </div>
+                      )}
+
+                      {isBFISurvey && (
+                        <div className="space-y-2 border-t pt-2">
+                          <div>
+                            <Label>Rasgo de Personalidad</Label>
+                            <Select
+                              value={campo.metadata?.trait || ""}
+                              onValueChange={(value) => 
+                                updateField(index, { 
+                                  metadata: { 
+                                    ...campo.metadata, 
+                                    trait: value as "E" | "A" | "C" | "N" | "O"
+                                  }
+                                })
+                              }
+                            >
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="E">Extraversión (E)</SelectItem>
+                                <SelectItem value="A">Amabilidad (A)</SelectItem>
+                                <SelectItem value="C">Responsabilidad (C)</SelectItem>
+                                <SelectItem value="N">Neuroticismo (N)</SelectItem>
+                                <SelectItem value="O">Apertura (O)</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          <div className="flex items-center space-x-2">
+                            <Switch
+                              id={`inverted-${index}`}
+                              checked={campo.metadata?.inverted || false}
+                              onCheckedChange={(checked) => 
+                                updateField(index, { 
+                                  metadata: { 
+                                    ...campo.metadata, 
+                                    inverted: checked
+                                  }
+                                })
+                              }
+                            />
+                            <Label htmlFor={`inverted-${index}`}>Puntuación invertida</Label>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
