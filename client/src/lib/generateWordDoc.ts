@@ -179,7 +179,7 @@ export async function generateSurveyDoc(
                 new Paragraph({
                   children: [
                     new TextRun({
-                      text: `${campo.label}${campo.tipo === 'multiple' ? ' (múltiple)' : ''}`,
+                      text: `${campo.label}${['multiple', 'select', 'rating'].includes(campo.tipo) ? ' (múltiple)' : ''}`,
                       bold: true,
                       size: 24,
                     }),
@@ -188,7 +188,7 @@ export async function generateSurveyDoc(
                 new Paragraph({
                   children: [
                     new TextRun({
-                      text: Array.isArray(respuestas[campo.label]) 
+                      text: Array.isArray(respuestas[campo.label])
                         ? respuestas[campo.label].join(', ')
                         : respuestas[campo.label]?.toString() || "Sin respuesta",
                       size: 24,
