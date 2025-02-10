@@ -1,10 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -19,13 +20,15 @@ import {
 } from "@/components/ui/select";
 
 interface FormData {
-  respuestas: Record<string, any>; // Permite valores string, number o arrays para respuestas múltiples
+  respuestas: Record<string, any>;
+  otherInputs: Record<string, string>;
 }
 
 export default function SurveyForm() {
   const { respondentId, typeId } = useParams();
   const [_, setLocation] = useLocation();
   const { toast } = useToast();
+  const [showOtherInputs, setShowOtherInputs] = useState<Record<string, boolean>>({});
 
   const { data: surveyType, isLoading } = useQuery<SurveyType>({
     queryKey: [`/api/survey-types/${typeId}`],
@@ -34,29 +37,46 @@ export default function SurveyForm() {
   const form = useForm<FormData>({
     defaultValues: {
       respuestas: {},
+      otherInputs: {},
     },
   });
 
-  // Utilizamos useEffect para resetear el formulario con los datos recibidos
   useEffect(() => {
     if (surveyType) {
       console.log("Encuesta recibida:", surveyType);
       form.reset({
         respuestas: {},
+        otherInputs: {},
       });
+      setShowOtherInputs({});
     }
   }, [surveyType, form]);
 
   const onSubmit = async (data: FormData) => {
     try {
-      // Verificar que surveyType y campos existan
       if (!surveyType?.campos || !Array.isArray(surveyType.campos)) {
         throw new Error("La estructura de la encuesta no es válida");
       }
 
-      // Crear un objeto de respuestas usando los labels como claves
+      // Procesar respuestas incluyendo los campos de "otro"
       const respuestas = surveyType.campos.reduce((acc, campo, index) => {
-        acc[campo.label] = data.respuestas[index];
+        let respuesta = data.respuestas[index];
+
+        // Si es una respuesta "otra" y hay texto ingresado, usar ese texto
+        if (
+          (Array.isArray(respuesta) && respuesta.includes("Otro")) ||
+          respuesta === "Otro" ||
+          respuesta === "Otra"
+        ) {
+          const otherText = data.otherInputs[`${index}`];
+          if (otherText) {
+            respuesta = Array.isArray(respuesta) 
+              ? [...respuesta.filter(r => r !== "Otro"), otherText]
+              : otherText;
+          }
+        }
+
+        acc[campo.label] = respuesta;
         return acc;
       }, {} as Record<string, any>);
 
@@ -89,8 +109,21 @@ export default function SurveyForm() {
     }
   };
 
+  const handleOptionChange = (fieldName: string, value: string | string[], index: number) => {
+    form.setValue(fieldName, value);
+
+    // Actualizar la visibilidad del campo "otro"
+    setShowOtherInputs(prev => ({
+      ...prev,
+      [index]: Array.isArray(value) 
+        ? value.includes("Otro") || value.includes("Otra")
+        : value === "Otro" || value === "Otra"
+    }));
+  };
+
   const renderField = (field: SurveyField, index: number) => {
     const fieldName = `respuestas.${index}` as const;
+    const otherInputName = `otherInputs.${index}` as const;
     console.log(`Renderizando campo ${index + 1}:`, field);
 
     switch (field.tipo) {
@@ -111,7 +144,7 @@ export default function SurveyForm() {
             <Label>{field.label}</Label>
             <RadioGroup
               onValueChange={(value) =>
-                form.setValue(fieldName, parseInt(value))
+                handleOptionChange(fieldName, value, index)
               }
               required={field.required}
             >
@@ -132,7 +165,7 @@ export default function SurveyForm() {
           <div key={index} className="space-y-2">
             <Label>{field.label}</Label>
             <Select
-              onValueChange={(value) => form.setValue(fieldName, value)}
+              onValueChange={(value) => handleOptionChange(fieldName, value, index)}
               required={field.required}
             >
               <SelectTrigger>
@@ -146,6 +179,13 @@ export default function SurveyForm() {
                 ))}
               </SelectContent>
             </Select>
+            {showOtherInputs[index] && (
+              <Input
+                {...form.register(otherInputName)}
+                placeholder="Especifique su respuesta"
+                className="mt-2"
+              />
+            )}
           </div>
         );
       case "multiple":
@@ -158,12 +198,25 @@ export default function SurveyForm() {
                   <input
                     type="checkbox"
                     value={option}
-                    {...form.register(fieldName)}
+                    onChange={(e) => {
+                      const currentValues = form.getValues(fieldName) || [];
+                      const newValues = e.target.checked
+                        ? [...currentValues, option]
+                        : currentValues.filter((v) => v !== option);
+                      handleOptionChange(fieldName, newValues, index);
+                    }}
                   />
                   <span>{option}</span>
                 </label>
               ))}
             </div>
+            {showOtherInputs[index] && (
+              <Input
+                {...form.register(otherInputName)}
+                placeholder="Especifique su respuesta"
+                className="mt-2"
+              />
+            )}
           </div>
         );
       default:
