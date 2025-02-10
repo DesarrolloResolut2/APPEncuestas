@@ -582,6 +582,68 @@ export class DatabaseStorage implements IStorage {
               ]
             }
           ]
+        },
+        {
+          nombre: "Encuesta para Instituciones Académicas",
+          descripcion: "Analizar oportunidades de colaboración en transferencia de conocimiento, I+D y formación.",
+          campos: [
+            {
+              tipo: "text",
+              label: "Institución académica/centro de investigación",
+              required: true
+            },
+            {
+              tipo: "select",
+              label: "Ubicación",
+              required: true,
+              options: ["Zona rural", "Zona periurbana", "Zona urbana"]
+            },
+            {
+              tipo: "multiple",
+              label: "Área de especialización",
+              required: true,
+              options: [
+                "Ciencias sociales",
+                "Tecnología e innovación",
+                "Medio ambiente",
+                "Emprendimiento"
+              ]
+            },
+            {
+              tipo: "select",
+              label: "¿Cómo evalúa la conexión entre su institución y el desarrollo territorial?",
+              required: true,
+              options: ["Muy débil", "Débil", "Media", "Fuerte", "Muy fuerte"]
+            },
+            {
+              tipo: "select",
+              label: "¿Ha participado en proyectos de innovación territorial?",
+              required: true,
+              options: ["Sí", "No"]
+            },
+            {
+              tipo: "multiple",
+              label: "Si respondió 'Sí', indique en qué áreas",
+              required: false,
+              options: [
+                "Proyectos ambientales",
+                "Desarrollo rural",
+                "Digitalización",
+                "Economía circular"
+              ]
+            },
+            {
+              tipo: "multiple",
+              label: "¿Qué tipo de colaboración le gustaría establecer con los CIT?",
+              required: true,
+              options: [
+                "Programas de formación",
+                "Transferencia tecnológica",
+                "Investigación aplicada",
+                "Redes de conocimiento"
+              ]
+            }
+          ]
         }
       ];
 
