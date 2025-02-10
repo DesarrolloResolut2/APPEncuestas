@@ -1,0 +1,262 @@
+Encuesta para Comunidades Locales
+ Objetivo: Identificar las principales necesidades, recursos y expectativas de la
+comunidad respecto a los CIT.
+Sección 1: Información General
+1. Ubicación geográfica:
+o ☐ Zona rural
+o ☐ Zona periurbana
+o ☐ Zona urbana
+2. Edad:
+o ☐ Menos de 18 años
+o ☐ 18-29 años
+o ☐ 30-45 años
+o ☐ 46-60 años
+o ☐ Más de 60 años
+3. Nivel educativo:
+o ☐ Sin estudios
+o ☐ Educación primaria
+o ☐ Educación secundaria
+o ☐ Formación técnica o profesional
+o ☐ Educación universitaria
+4. Situación laboral:
+o ☐ Desempleado/a
+o ☐ Empleado/a
+o ☐ Emprendedor/a
+o ☐ Trabajador/a informal
+o ☐ Estudiante
+o ☐ Jubilado/a
+Sección 2: Diagnóstico Territorial
+5. ¿Cuáles considera que son los tres principales problemas de su
+comunidad? (Seleccione hasta 3 opciones)
+o ☐ Falta de empleo
+o ☐ Acceso limitado a educación/formación
+o ☐ Falta de conectividad digital
+o ☐ Falta de infraestructuras (caminos, electricidad, agua potable)
+o ☐ Problemas medioambientales
+o ☐ Escasa oferta cultural y recreativa
+o ☐ Baja participación ciudadana
+o ☐ Otro (especifique): _____________
+6. ¿Cómo evalúa la calidad de los servicios públicos en su territorio? (1 = Muy
+deficiente, 5 = Excelente)
+o Transporte público
+1 2 3 4 5
+o Salud
+1 2 3 4 5
+o Educación
+1 2 3 4 5
+o Internet y conectividad
+1 2 3 4 5
+o Seguridad ciudadana
+1 2 3 4 5
+7. ¿Cómo calificaría el nivel de emprendimiento en su comunidad?
+o ☐ Muy bajo
+o ☐ Bajo
+o ☐ Medio
+o ☐ Alto
+o ☐ Muy alto
+Sección 3: Participación Ciudadana y Vinculación con el CIT
+8. ¿Ha participado en iniciativas comunitarias o de desarrollo territorial?
+o ☐ Sí
+o ☐ No
+9. Si respondió "Sí", indique en cuáles ha participado:
+o ☐ Cooperativas
+o ☐ Asociaciones vecinales
+o ☐ Proyectos de economía circular
+o ☐ Voluntariado ambiental
+o ☐ Otro: _____________
+10. ¿Le gustaría participar en actividades del CIT? (Seleccione todas las
+opciones aplicables)
+• ☐ Talleres de formación
+• ☐ Programas de emprendimiento
+• ☐ Espacios de coworking
+• ☐ Proyectos de sostenibilidad
+• ☐ Innovación tecnológica
+• ☐ Desarrollo cultural
+Encuesta para Empresas y Cooperativas
+ Objetivo: Evaluar el ecosistema productivo, las necesidades de innovación y la
+disposición a colaborar con los CIT.
+Sección 1: Información General
+1. Ubicación de la empresa/cooperativa:
+o ☐ Zona rural
+o ☐ Zona periurbana
+o ☐ Zona urbana
+2. Tipo de actividad:
+o ☐ Agricultura
+o ☐ Industria
+o ☐ Comercio
+o ☐ Turismo
+o ☐ Tecnología e innovación
+o ☐ Servicios profesionales
+3. Tamaño de la empresa:
+o ☐ Microempresa (1-5 empleados)
+o ☐ Pequeña empresa (6-50 empleados)
+o ☐ Mediana empresa (51-250 empleados)
+o ☐ Gran empresa (+250 empleados)
+Sección 2: Diagnóstico del Ecosistema Productivo
+4. ¿Cuáles son los principales retos que enfrenta su sector? (Seleccione hasta
+3 opciones)
+o ☐ Acceso a financiamiento
+o ☐ Falta de mano de obra calificada
+o ☐ Baja digitalización
+o ☐ Competencia con grandes empresas
+o ☐ Falta de infraestructura logística
+o ☐ Acceso limitado a mercados
+5. ¿Qué grado de digitalización tiene su empresa?
+o ☐ Bajo (poca o ninguna tecnología en los procesos)
+o ☐ Medio (uso de algunas herramientas digitales)
+o ☐ Alto (totalmente digitalizada)
+6. ¿Cuál considera que es el mayor potencial de crecimiento en su sector en
+la región?
+o ☐ Producción sustentable
+o ☐ Exportación
+o ☐ Innovación en procesos productivos
+o ☐ Digitalización
+Sección 3: Relación con el CIT
+7. ¿Le interesaría colaborar con el CIT en proyectos de innovación?
+o ☐ Sí
+o ☐ No
+8. Si respondió "Sí", indique en qué aspectos:
+o ☐ Investigación y desarrollo
+o ☐ Digitalización y modernización
+o ☐ Formación y capacitación
+o ☐ Financiación de proyectos
+9. ¿Qué tipo de infraestructura o servicios debería ofrecer el CIT para apoyar
+su sector? (Marque hasta 3 opciones)
+o ☐ Espacios de coworking o incubadoras
+o ☐ Acceso a redes de inversión
+o ☐ Conectividad digital avanzada
+o ☐ Programas de formación empresarial
+Encuesta para Instituciones Académicas y Centros de Investigación
+ Objetivo: Analizar oportunidades de colaboración en transferencia de
+conocimiento, I+D y formación.
+Sección 1: Información General
+1. Institución académica/centro de investigación: ___________
+2. Ubicación:
+o ☐ Zona rural
+o ☐ Zona periurbana
+o ☐ Zona urbana
+3. Área de especialización:
+o ☐ Ciencias sociales
+o ☐ Tecnología e innovación
+o ☐ Medio ambiente
+o ☐ Emprendimiento
+Sección 2: Relación con el Territorio y el CIT
+4. ¿Cómo evalúa la conexión entre su institución y el desarrollo territorial?
+o ☐ Muy débil
+o ☐ Débil
+o ☐ Media
+o ☐ Fuerte
+o ☐ Muy fuerte
+5. ¿Ha participado en proyectos de innovación territorial?
+o ☐ Sí
+o ☐ No
+6. Si respondió "Sí", indique en qué áreas:
+o ☐ Proyectos ambientales
+o ☐ Desarrollo rural
+o ☐ Digitalización
+o ☐ Economía circular
+7. ¿Qué tipo de colaboración le gustaría establecer con los CIT?
+o ☐ Programas de formación
+o ☐ Transferencia tecnológica
+o ☐ Investigación aplicada
+o ☐ Redes de conocimiento
+Encuesta sobre Dinámicas Territoriales en Apoyo al Ecosistema CIT
+Estimado/a participante,
+El objetivo de esta encuesta es recopilar información clave sobre las dinámicas
+territoriales que permita fortalecer las acciones de los Centros de Innovación Territorial
+(CIT). Su colaboración es fundamental para identificar retos, oportunidades y
+prioridades en el territorio.
+Duración estimada: 10 minutos.
+Confidencialidad: Los datos serán tratados exclusivamente para fines de este estudio.
+1. Información General
+1. ¿Cuál es su rol o cargo principal?
+( ) Autoridad local
+( ) Emprendedor/Empresario
+( ) Representante de sociedad civil
+( ) Investigador/Académico
+( ) Representante de administración pública (regional/nacional)
+( ) Otro (especificar): ____________________
+2. ¿En qué ámbito de acción desarrolla principalmente su actividad?
+( ) Local
+( ) Comarcal
+( ) Regional
+( ) Nacional
+3. ¿En qué tipo de área reside?
+( ) Urbana
+( ) Rural
+( ) Mixta
+4. Región y municipio: ____________________
+2. Retos y Oportunidades del Territorio
+5. ¿Cuáles son los principales retos que enfrenta su territorio? (Seleccione
+hasta 3)
+( ) Despoblación
+( ) Pérdida de biodiversidad
+( ) Escasez de empleo local
+( ) Baja conectividad tecnológica
+( ) Débil participación ciudadana
+( ) Otro (especificar): ____________________
+6. ¿Cuáles son las principales oportunidades de su territorio? (Seleccione
+hasta 3)
+( ) Potencial de energías renovables
+( ) Turismo sostenible
+( ) Emprendimientos locales innovadores
+( ) Tradiciones culturales y patrimonio
+( ) Alianzas intersectoriales
+( ) Otro (especificar): ____________________
+3. Dinámicas de Participación
+7. ¿Cómo evalúa el nivel de participación ciudadana en iniciativas locales?
+( ) Muy alta
+( ) Alta
+( ) Moderada
+( ) Baja
+( ) Muy baja
+8. ¿Qué factores considera que limitan la participación ciudadana en su
+comunidad? (Seleccione hasta 2)
+( ) Falta de tiempo
+( ) Desinformación sobre las iniciativas
+( ) Desconfianza hacia las instituciones
+( ) Falta de recursos económicos
+( ) Otros (especificar): ____________________
+9. ¿Cómo podría fortalecerse la participación ciudadana en su territorio?
+(Seleccione hasta 2)
+( ) Creando espacios de diálogo accesibles
+( ) Ofreciendo incentivos económicos o materiales
+( ) Formando líderes comunitarios
+( ) Facilitando información clara y accesible
+( ) Otros (especificar): ____________________
+4. Infraestructura y Servicios
+10. ¿Qué infraestructuras considera más necesarias para el desarrollo de su
+territorio? (Seleccione hasta 3)
+( ) Redes digitales y tecnológicas
+( ) Transporte público sostenible
+( ) Energías renovables
+( ) Espacios comunitarios (educativos, culturales, sociales)
+( ) Otro (especificar): ____________________
+11. ¿Qué servicios del CIT cree que son más relevantes para su comunidad?
+(Seleccione hasta 3)
+( ) Formación y capacitación en sostenibilidad
+( ) Acceso a financiación o subvenciones
+( ) Apoyo técnico para proyectos locales
+( ) Redes de colaboración y alianzas
+( ) Otro (especificar): ____________________
+5. Impacto Ambiental y Climático
+12. ¿Cómo evalúa el impacto del cambio climático en su región?
+( ) Muy alto
+( ) Alto
+( ) Moderado
+( ) Bajo
+( ) No aplica
+13. ¿Qué iniciativas existen en su territorio para mitigar el cambio climático?
+( ) Energías renovables
+( ) Gestión sostenible de recursos naturales
+( ) Agricultura y ganadería sostenible
+( ) No existen iniciativas destacables
+( ) Otros (especificar): ____________________
+6. Pregunta Final
+14. ¿Qué aspectos considera clave para fortalecer el ecosistema CIT en su
+territorio? (Seleccione hasta 2)
+( ) Mayor financiación para proyectos locales
+( ) Capacitación y formación técnica especializada
+( ) Mayor articulación entre actores territoriales
+( ) Promoción de redes nacionales e internacionales
+( ) Otro (especificar): ___________________
