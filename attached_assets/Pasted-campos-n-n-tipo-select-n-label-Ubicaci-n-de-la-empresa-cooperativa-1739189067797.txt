@@ -1,0 +1,12 @@
+campos
+: 
+"[\n  {\n    \"tipo\": \"select\",\n    \"label\": \"Ubicación de la empresa/cooperativa\",\n    \"options\": [\n      \"Zona rural\",\n      \"Zona periurbana\",\n      \"Zona urbana\"\n    ],\n    \"required\": true\n  },\n  {\n    \"tipo\": \"multiple\",\n    \"label\": \"Tipo de actividad\",\n    \"options\": [\n                \"Agricultura\",\n                \"Industria\",\n                \"Comercio\",\n                \"Turismo\",\n                \"Tecnología e innovación\",\n                \"Servicios profesionales\",\n              ],\n    \"required\": true\n  },\n  {\n    \"tipo\": \"select\",\n    \"label\": \"Tamaño de la empresa\",\n    \"options\": [\n      \"Microempresa (1-5 empleados)\",\n      \"Pequeña empresa (6-50 empleados)\",\n      \"Mediana empresa (51-250 empleados)\",\n      \"Gran empresa (+250 empleados)\"\n    ],\n    \"required\": true\n  },\n  {\n    \"tipo\": \"multiple\",\n    \"label\": \"¿Cuáles son los principales retos que enfrenta su sector?\",\n    \"options\": [\n      \"Acceso a financiamiento\",\n      \"Falta de mano de obra calificada\",\n      \"Baja digitalización\",\n      \"Competencia con grandes empresas\",\n      \"Falta de infraestructura logística\",\n      \"Acceso limitado a mercados\"\n    ],\n    \"required\": true\n  },\n  {\n    \"tipo\": \"select\",\n    \"label\": \"¿Qué grado de digitalización tiene su empresa?\",\n    \"options\": [\n      \"Bajo (poca o ninguna tecnología en los procesos)\",\n      \"Medio (uso de algunas herramientas digitales)\",\n      \"Alto (totalmente digitalizada)\"\n    ],\n    \"required\": true\n  },\n  {\n    \"tipo\": \"select\",\n    \"label\": \"¿Cuál considera que es el mayor potencial de crecimiento en su sector en la región?\",\n    \"options\": [\n      \"Producción sustentable\",\n      \"Exportación\",\n      \"Innovación en procesos productivos\",\n      \"Digitalización\"\n    ],\n    \"required\": true\n  }\n]"
+descripcion
+: 
+"Evaluar el ecosistema productivo, las necesidades de innovación y la disposición a colaborar con los CIT."
+id
+: 
+35
+nombre
+: 
+"Encuesta para Empresas y Cooperativas"
