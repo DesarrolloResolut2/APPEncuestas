@@ -127,5 +127,27 @@ export function registerRoutes(app: Express) {
     res.json(type);
   });
 
+  // Añadir el endpoint PUT para actualizar tipos de encuesta
+  app.put("/api/survey-types/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const updateData = req.body;
+
+      // Validar que los campos sean correctos
+      const surveyType = await storage.getSurveyType(id);
+      if (!surveyType) {
+        res.status(404).json({ error: "Tipo de encuesta no encontrado" });
+        return;
+      }
+
+      // Actualizar el tipo de encuesta
+      const updatedType = await storage.updateSurveyType(id, updateData);
+      res.json(updatedType);
+    } catch (error) {
+      console.error("Error updating survey type:", error);
+      res.status(400).json({ error: "Error al actualizar el tipo de encuesta" });
+    }
+  });
+
   return httpServer;
 }

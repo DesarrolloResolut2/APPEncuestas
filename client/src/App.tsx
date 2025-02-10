@@ -10,6 +10,8 @@ import Survey from "@/pages/survey";
 import SurveyForm from "@/pages/survey-form";
 import SurveyHistory from "@/pages/survey-history";
 import SurveyResults from "@/pages/survey-results";
+import SurveyTypes from "@/pages/survey-types";
+import SurveyTypeEditor from "@/pages/survey-type-editor";
 
 function Router() {
   return (
@@ -23,6 +25,8 @@ function Router() {
           <Route path="/survey/:respondentId/:typeId" component={SurveyForm} />
           <Route path="/survey-history" component={SurveyHistory} />
           <Route path="/survey-results/:id" component={SurveyResults} />
+          <Route path="/survey-types" component={SurveyTypes} />
+          <Route path="/survey-types/:id/edit" component={SurveyTypeEditor} />
           <Route component={NotFound} />
         </Switch>
       </main>

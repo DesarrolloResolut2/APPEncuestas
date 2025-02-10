@@ -21,6 +21,7 @@ export interface IStorage {
   getSurveyTypes(): Promise<SurveyType[]>;
   getSurveyType(id: number): Promise<SurveyType | undefined>;
   createSurveyType(type: InsertSurveyType): Promise<SurveyType>;
+  updateSurveyType(id: number, type: Partial<SurveyType>): Promise<SurveyType>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -327,6 +328,19 @@ export class DatabaseStorage implements IStorage {
         await this.createSurveyType(type);
       }
     }
+  }
+  async updateSurveyType(id: number, update: Partial<SurveyType>): Promise<SurveyType> {
+    const [updatedType] = await db
+      .update(surveyTypes)
+      .set(update)
+      .where(eq(surveyTypes.id, id))
+      .returning();
+
+    if (!updatedType) {
+      throw new Error("Survey type not found");
+    }
+
+    return updatedType;
   }
 }
 
