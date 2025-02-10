@@ -1,0 +1,391 @@
+Guía para la Integración de Encuestas en la Aplicación
+Esta guía está orientada a un desarrollador que debe incorporar en la app los siguientes cuestionarios:
+
+Encuesta para Comunidades Locales
+Encuesta para Empresas y Cooperativas
+Encuesta para Instituciones Académicas y Centros de Investigación
+Encuesta sobre Dinámicas Territoriales en Apoyo al Ecosistema CIT
+Cada encuesta se compone de secciones y preguntas con distintos tipos de respuestas (opción única, selección múltiple, escalas y respuestas abiertas). Se recomienda diseñar el sistema de encuestas de manera dinámica para permitir la incorporación o modificación futura sin necesidad de rehacer el código.
+
+1. Estructura General y Almacenamiento
+1.1. Modelo de Datos
+Para lograr flexibilidad, se sugiere almacenar la definición de cada encuesta en la base de datos (por ejemplo, en PostgreSQL usando campos JSONB o bien mediante tablas relacionales normalizadas). La estructura general podría tener los siguientes componentes:
+
+Encuesta
+
+ID: Identificador único.
+Título: Nombre de la encuesta.
+Objetivo: Breve descripción del propósito.
+Tipo: (Por ejemplo, “Comunidades”, “Empresas”, etc.)
+Secciones: Array de secciones que conforman la encuesta.
+Sección
+
+ID: Identificador de la sección.
+Título: Nombre o descripción de la sección.
+Preguntas: Array de preguntas que pertenecen a la sección.
+Pregunta
+
+ID: Identificador único.
+Texto: Enunciado de la pregunta.
+Tipo de Respuesta: Por ejemplo, "opción única", "opción múltiple", "escala", "texto libre".
+Opciones: (Si aplica) Lista de opciones a mostrar.
+Validaciones: Reglas especiales (como “seleccione hasta 3 opciones”, rango de valores, etc.)
+Campo Adicional: Por ejemplo, si la opción “Otro” requiere especificar.
+1.2. Almacenamiento y Recuperación
+Backend (Node.js):
+Implementar endpoints REST para:
+
+Recuperar la lista de encuestas disponibles (GET /api/encuestas).
+Obtener la definición completa de una encuesta (GET /api/encuestas/:id).
+Enviar y almacenar las respuestas de los usuarios (POST /api/respuestas/encuesta).
+Base de Datos (PostgreSQL):
+Guardar la definición de cada encuesta (posiblemente en formato JSONB) y las respuestas asociadas a cada usuario, junto con información de fecha/hora.
+
+2. Detalle de las Encuestas
+A continuación se presentan las encuestas exactamente en el formato proporcionado, junto con una breve descripción sobre cómo se integrarán en la app.
+
+A) Encuesta para Comunidades Locales
+Objetivo:
+Identificar las principales necesidades, recursos y expectativas de la comunidad respecto a los CIT.
+
+Sección 1: Información General
+
+Ubicación geográfica:
+
+☐ Zona rural
+☐ Zona periurbana
+☐ Zona urbana
+Edad:
+
+☐ Menos de 18 años
+☐ 18-29 años
+☐ 30-45 años
+☐ 46-60 años
+☐ Más de 60 años
+Nivel educativo:
+
+☐ Sin estudios
+☐ Educación primaria
+☐ Educación secundaria
+☐ Formación técnica o profesional
+☐ Educación universitaria
+Situación laboral:
+
+☐ Desempleado/a
+☐ Empleado/a
+☐ Emprendedor/a
+☐ Trabajador/a informal
+☐ Estudiante
+☐ Jubilado/a
+Sección 2: Diagnóstico Territorial
+
+¿Cuáles considera que son los tres principales problemas de su comunidad? (Seleccione hasta 3 opciones)
+
+☐ Falta de empleo
+☐ Acceso limitado a educación/formación
+☐ Falta de conectividad digital
+☐ Falta de infraestructuras (caminos, electricidad, agua potable)
+☐ Problemas medioambientales
+☐ Escasa oferta cultural y recreativa
+☐ Baja participación ciudadana
+☐ Otro (especifique): _____________
+¿Cómo evalúa la calidad de los servicios públicos en su territorio? (1 = Muy deficiente, 5 = Excelente)
+
+Transporte público: 1 2 3 4 5
+Salud: 1 2 3 4 5
+Educación: 1 2 3 4 5
+Internet y conectividad: 1 2 3 4 5
+Seguridad ciudadana: 1 2 3 4 5
+¿Cómo calificaría el nivel de emprendimiento en su comunidad?
+
+☐ Muy bajo
+☐ Bajo
+☐ Medio
+☐ Alto
+☐ Muy alto
+Sección 3: Participación Ciudadana y Vinculación con el CIT
+
+¿Ha participado en iniciativas comunitarias o de desarrollo territorial?
+
+☐ Sí
+☐ No
+Si respondió "Sí", indique en cuáles ha participado:
+
+☐ Cooperativas
+☐ Asociaciones vecinales
+☐ Proyectos de economía circular
+☐ Voluntariado ambiental
+☐ Otro: _____________
+¿Le gustaría participar en actividades del CIT? (Seleccione todas las opciones aplicables)
+
+☐ Talleres de formación
+☐ Programas de emprendimiento
+☐ Espacios de coworking
+☐ Proyectos de sostenibilidad
+☐ Innovación tecnológica
+☐ Desarrollo cultural
+B) Encuesta para Empresas y Cooperativas
+Objetivo:
+Evaluar el ecosistema productivo, las necesidades de innovación y la disposición a colaborar con los CIT.
+
+Sección 1: Información General
+
+Ubicación de la empresa/cooperativa:
+
+☐ Zona rural
+☐ Zona periurbana
+☐ Zona urbana
+Tipo de actividad:
+
+☐ Agricultura
+☐ Industria
+☐ Comercio
+☐ Turismo
+☐ Tecnología e innovación
+☐ Servicios profesionales
+Tamaño de la empresa:
+
+☐ Microempresa (1-5 empleados)
+☐ Pequeña empresa (6-50 empleados)
+☐ Mediana empresa (51-250 empleados)
+☐ Gran empresa (+250 empleados)
+Sección 2: Diagnóstico del Ecosistema Productivo
+
+¿Cuáles son los principales retos que enfrenta su sector? (Seleccione hasta 3 opciones)
+
+☐ Acceso a financiamiento
+☐ Falta de mano de obra calificada
+☐ Baja digitalización
+☐ Competencia con grandes empresas
+☐ Falta de infraestructura logística
+☐ Acceso limitado a mercados
+¿Qué grado de digitalización tiene su empresa?
+
+☐ Bajo (poca o ninguna tecnología en los procesos)
+☐ Medio (uso de algunas herramientas digitales)
+☐ Alto (totalmente digitalizada)
+¿Cuál considera que es el mayor potencial de crecimiento en su sector en la región?
+
+☐ Producción sustentable
+☐ Exportación
+☐ Innovación en procesos productivos
+☐ Digitalización
+Sección 3: Relación con el CIT
+
+¿Le interesaría colaborar con el CIT en proyectos de innovación?
+
+☐ Sí
+☐ No
+Si respondió "Sí", indique en qué aspectos:
+
+☐ Investigación y desarrollo
+☐ Digitalización y modernización
+☐ Formación y capacitación
+☐ Financiación de proyectos
+¿Qué tipo de infraestructura o servicios debería ofrecer el CIT para apoyar su sector? (Marque hasta 3 opciones)
+
+☐ Espacios de coworking o incubadoras
+☐ Acceso a redes de inversión
+☐ Conectividad digital avanzada
+☐ Programas de formación empresarial
+C) Encuesta para Instituciones Académicas y Centros de Investigación
+Objetivo:
+Analizar oportunidades de colaboración en transferencia de conocimiento, I+D y formación.
+
+Sección 1: Información General
+
+Institución académica/centro de investigación: ___________
+
+Ubicación:
+
+☐ Zona rural
+☐ Zona periurbana
+☐ Zona urbana
+Área de especialización:
+
+☐ Ciencias sociales
+☐ Tecnología e innovación
+☐ Medio ambiente
+☐ Emprendimiento
+Sección 2: Relación con el Territorio y el CIT
+
+¿Cómo evalúa la conexión entre su institución y el desarrollo territorial?
+
+☐ Muy débil
+☐ Débil
+☐ Media
+☐ Fuerte
+☐ Muy fuerte
+¿Ha participado en proyectos de innovación territorial?
+
+☐ Sí
+☐ No
+Si respondió "Sí", indique en qué áreas:
+
+☐ Proyectos ambientales
+☐ Desarrollo rural
+☐ Digitalización
+☐ Economía circular
+¿Qué tipo de colaboración le gustaría establecer con los CIT?
+
+☐ Programas de formación
+☐ Transferencia tecnológica
+☐ Investigación aplicada
+☐ Redes de conocimiento
+D) Encuesta sobre Dinámicas Territoriales en Apoyo al Ecosistema CIT
+Estimado/a participante,
+
+El objetivo de esta encuesta es recopilar información clave sobre las dinámicas territoriales que permita fortalecer las acciones de los Centros de Innovación Territorial (CIT). Su colaboración es fundamental para identificar retos, oportunidades y prioridades en el territorio.
+
+Duración estimada: 10 minutos
+Confidencialidad: Los datos serán tratados exclusivamente para fines de este estudio.
+
+Sección 1: Información General
+
+¿Cuál es su rol o cargo principal?
+
+( ) Autoridad local
+( ) Emprendedor/Empresario
+( ) Representante de sociedad civil
+( ) Investigador/Académico
+( ) Representante de administración pública (regional/nacional)
+( ) Otro (especificar): ____________________
+¿En qué ámbito de acción desarrolla principalmente su actividad?
+
+( ) Local
+( ) Comarcal
+( ) Regional
+( ) Nacional
+¿En qué tipo de área reside?
+
+( ) Urbana
+( ) Rural
+( ) Mixta
+Región y municipio: ____________________
+
+Sección 2: Retos y Oportunidades del Territorio
+
+¿Cuáles son los principales retos que enfrenta su territorio? (Seleccione hasta 3)
+
+( ) Despoblación
+( ) Pérdida de biodiversidad
+( ) Escasez de empleo local
+( ) Baja conectividad tecnológica
+( ) Débil participación ciudadana
+( ) Otro (especificar): ____________________
+¿Cuáles son las principales oportunidades de su territorio? (Seleccione hasta 3)
+
+( ) Potencial de energías renovables
+( ) Turismo sostenible
+( ) Emprendimientos locales innovadores
+( ) Tradiciones culturales y patrimonio
+( ) Alianzas intersectoriales
+( ) Otro (especificar): ____________________
+Sección 3: Dinámicas de Participación
+
+¿Cómo evalúa el nivel de participación ciudadana en iniciativas locales?
+
+( ) Muy alta
+( ) Alta
+( ) Moderada
+( ) Baja
+( ) Muy baja
+¿Qué factores considera que limitan la participación ciudadana en su comunidad? (Seleccione hasta 2)
+
+( ) Falta de tiempo
+( ) Desinformación sobre las iniciativas
+( ) Desconfianza hacia las instituciones
+( ) Falta de recursos económicos
+( ) Otros (especificar): ____________________
+¿Cómo podría fortalecerse la participación ciudadana en su territorio? (Seleccione hasta 2)
+
+( ) Creando espacios de diálogo accesibles
+( ) Ofreciendo incentivos económicos o materiales
+( ) Formando líderes comunitarios
+( ) Facilitando información clara y accesible
+( ) Otros (especificar): ____________________
+Sección 4: Infraestructura y Servicios
+
+¿Qué infraestructuras considera más necesarias para el desarrollo de su territorio? (Seleccione hasta 3)
+
+( ) Redes digitales y tecnológicas
+( ) Transporte público sostenible
+( ) Energías renovables
+( ) Espacios comunitarios (educativos, culturales, sociales)
+( ) Otro (especificar): ____________________
+¿Qué servicios del CIT cree que son más relevantes para su comunidad? (Seleccione hasta 3)
+
+( ) Formación y capacitación en sostenibilidad
+( ) Acceso a financiación o subvenciones
+( ) Apoyo técnico para proyectos locales
+( ) Redes de colaboración y alianzas
+( ) Otro (especificar): ____________________
+Sección 5: Impacto Ambiental y Climático
+
+¿Cómo evalúa el impacto del cambio climático en su región?
+
+( ) Muy alto
+( ) Alto
+( ) Moderado
+( ) Bajo
+( ) No aplica
+¿Qué iniciativas existen en su territorio para mitigar el cambio climático?
+
+( ) Energías renovables
+( ) Gestión sostenible de recursos naturales
+( ) Agricultura y ganadería sostenible
+( ) No existen iniciativas destacables
+( ) Otros (especificar): ____________________
+Sección 6: Pregunta Final
+
+¿Qué aspectos considera clave para fortalecer el ecosistema CIT en su territorio? (Seleccione hasta 2)
+( ) Mayor financiación para proyectos locales
+( ) Capacitación y formación técnica especializada
+( ) Mayor articulación entre actores territoriales
+( ) Promoción de redes nacionales e internacionales
+( ) Otro (especificar): ____________________
+3. Implementación en la Aplicación
+A) Frontend (React)
+Renderizado Dinámico de Formularios:
+
+Crear componentes reutilizables que reciban la definición de cada encuesta (en JSON o similar) y rendericen los formularios de acuerdo al tipo de pregunta (radio buttons, checkboxes, escalas, campos de texto, etc.).
+Dividir la encuesta en secciones, mostrando botones de "Siguiente" y "Anterior" para avanzar o retroceder entre secciones y mostrar el progreso.
+Validación del Lado del Cliente:
+
+Validar que se hayan contestado todas las preguntas obligatorias.
+Para preguntas de selección múltiple, controlar que no se exceda el número máximo de opciones seleccionadas.
+Para escalas, asegurarse de que el valor esté dentro del rango permitido.
+Interacción con el Backend:
+
+Al finalizar la encuesta, recopilar todas las respuestas y enviar una solicitud POST al endpoint definido (por ejemplo, /api/respuestas/encuesta).
+Mostrar mensajes de confirmación, errores o retroalimentación al usuario.
+B) Backend (Node.js)
+Endpoints REST:
+
+GET /api/encuestas: Devuelve la lista de encuestas disponibles.
+GET /api/encuestas/:id: Devuelve la definición completa de la encuesta (secciones y preguntas).
+POST /api/respuestas/encuesta: Recibe las respuestas, valida la información (incluyendo límites de selección y rangos) y las almacena en la base de datos.
+Validaciones y Procesamiento:
+
+Validar cada respuesta en función del tipo (por ejemplo, para escalas verificar que el número esté entre 1 y 5).
+Si hay campos “Otro”, procesar y almacenar el texto adicional proporcionado.
+Asociar las respuestas con el ID de la encuesta, el usuario (si aplica) y la fecha de envío.
+Almacenamiento en PostgreSQL:
+
+Guardar la definición de las encuestas (si se utiliza JSONB, se puede almacenar en una tabla “Encuestas”).
+Guardar las respuestas en una tabla que relacione el ID de la encuesta, el usuario (si existe), y las respuestas en sí (posiblemente también en formato JSON).
+4. Flujo de Trabajo Completo
+Selección de Encuesta:
+El usuario accede a la aplicación y, según su perfil o elección, se le muestra la lista de encuestas disponibles. Al seleccionar una, el frontend hace una solicitud para obtener su definición.
+
+Renderizado del Formulario:
+La aplicación renderiza el formulario dividiéndolo en secciones (por ejemplo, “Información General”, “Diagnóstico”, etc.) y muestra las preguntas exactamente como se han definido (manteniendo el formato proporcionado).
+
+Captura y Validación de Respuestas:
+Conforme el usuario contesta cada pregunta, el sistema realiza validaciones en tiempo real (por ejemplo, asegurar que en “selección múltiple” no se exceda el límite, que se conteste la pregunta obligatoria, etc.).
+
+Envío y Almacenamiento:
+Una vez completada la encuesta, se envían las respuestas al backend, donde se realizan validaciones adicionales y se almacenan en la base de datos.
+
+Análisis y Reporte (Opcional):
+Se puede desarrollar un panel de administración que permita visualizar las estadísticas y tendencias extraídas de las respuestas de las encuestas.
