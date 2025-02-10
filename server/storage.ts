@@ -323,11 +323,6 @@ export class DatabaseStorage implements IStorage {
           ]
         },
         {
-          nombre: "Encuesta para Comunidades Locales",
-          descripcion: "Identificar las principales necesidades, recursos y expectativas de la comunidad respecto a los CIT.",
-          campos: []
-        },
-        {
           nombre: "Encuesta para Empresas y Cooperativas",
           descripcion: "Evaluar el ecosistema productivo, las necesidades de innovación y la disposición a colaborar con los CIT.",
           campos: [
