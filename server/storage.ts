@@ -321,6 +321,203 @@ export class DatabaseStorage implements IStorage {
               required: true
             }
           ]
+        },
+        {
+          nombre: "Encuesta para Comunidades Locales",
+          descripcion: "Identificar las principales necesidades, recursos y expectativas de la comunidad respecto a los CIT.",
+          campos: [
+            {
+              tipo: "select",
+              label: "Ubicación geográfica",
+              required: true,
+              options: ["Zona rural", "Zona periurbana", "Zona urbana"]
+            },
+            {
+              tipo: "select",
+              label: "Edad",
+              required: true,
+              options: ["Menos de 18 años", "18-29 años", "30-45 años", "46-60 años", "Más de 60 años"]
+            },
+            {
+              tipo: "select",
+              label: "Nivel educativo",
+              required: true,
+              options: ["Sin estudios", "Educación primaria", "Educación secundaria", "Formación técnica o profesional", "Educación universitaria"]
+            },
+            {
+              tipo: "select",
+              label: "Situación laboral",
+              required: true,
+              options: ["Desempleado/a", "Empleado/a", "Emprendedor/a", "Trabajador/a informal", "Estudiante", "Jubilado/a"]
+            },
+            {
+              tipo: "multiple",
+              label: "¿Cuáles considera que son los tres principales problemas de su comunidad?",
+              required: true,
+              options: [
+                "Falta de empleo",
+                "Acceso limitado a educación/formación",
+                "Falta de conectividad digital",
+                "Falta de infraestructuras (caminos, electricidad, agua potable)",
+                "Problemas medioambientales",
+                "Escasa oferta cultural y recreativa",
+                "Baja participación ciudadana"
+              ]
+            },
+            {
+              tipo: "rating",
+              label: "Transporte público",
+              required: true,
+              options: [1, 2, 3, 4, 5]
+            },
+            {
+              tipo: "rating",
+              label: "Salud",
+              required: true,
+              options: [1, 2, 3, 4, 5]
+            },
+            {
+              tipo: "rating",
+              label: "Educación",
+              required: true,
+              options: [1, 2, 3, 4, 5]
+            },
+            {
+              tipo: "rating",
+              label: "Internet y conectividad",
+              required: true,
+              options: [1, 2, 3, 4, 5]
+            },
+            {
+              tipo: "rating",
+              label: "Seguridad ciudadana",
+              required: true,
+              options: [1, 2, 3, 4, 5]
+            },
+            {
+              tipo: "select",
+              label: "¿Cómo calificaría el nivel de emprendimiento en su comunidad?",
+              required: true,
+              options: ["Muy bajo", "Bajo", "Medio", "Alto", "Muy alto"]
+            }
+          ]
+        },
+        {
+          nombre: "Encuesta para Empresas y Cooperativas",
+          descripcion: "Evaluar el ecosistema productivo, las necesidades de innovación y la disposición a colaborar con los CIT.",
+          campos: [
+            {
+              tipo: "select",
+              label: "Ubicación de la empresa/cooperativa",
+              required: true,
+              options: ["Zona rural", "Zona periurbana", "Zona urbana"]
+            },
+            {
+              tipo: "select",
+              label: "Tipo de actividad",
+              required: true,
+              options: ["Agricultura", "Industria", "Comercio", "Turismo", "Tecnología e innovación", "Servicios profesionales"]
+            },
+            {
+              tipo: "select",
+              label: "Tamaño de la empresa",
+              required: true,
+              options: ["Microempresa (1-5 empleados)", "Pequeña empresa (6-50 empleados)", "Mediana empresa (51-250 empleados)", "Gran empresa (+250 empleados)"]
+            },
+            {
+              tipo: "multiple",
+              label: "¿Cuáles son los principales retos que enfrenta su sector?",
+              required: true,
+              options: [
+                "Acceso a financiamiento",
+                "Falta de mano de obra calificada",
+                "Baja digitalización",
+                "Competencia con grandes empresas",
+                "Falta de infraestructura logística",
+                "Acceso limitado a mercados"
+              ]
+            },
+            {
+              tipo: "select",
+              label: "¿Qué grado de digitalización tiene su empresa?",
+              required: true,
+              options: [
+                "Bajo (poca o ninguna tecnología en los procesos)",
+                "Medio (uso de algunas herramientas digitales)",
+                "Alto (totalmente digitalizada)"
+              ]
+            },
+            {
+              tipo: "select",
+              label: "¿Cuál considera que es el mayor potencial de crecimiento en su sector en la región?",
+              required: true,
+              options: [
+                "Producción sustentable",
+                "Exportación",
+                "Innovación en procesos productivos",
+                "Digitalización"
+              ]
+            }
+          ]
+        },
+        {
+          nombre: "Encuesta sobre Dinámicas Territoriales",
+          descripcion: "Recopilar información clave sobre las dinámicas territoriales que permita fortalecer las acciones de los Centros de Innovación Territorial (CIT).",
+          campos: [
+            {
+              tipo: "select",
+              label: "¿Cuál es su rol o cargo principal?",
+              required: true,
+              options: [
+                "Autoridad local",
+                "Emprendedor/Empresario",
+                "Representante de sociedad civil",
+                "Investigador/Académico",
+                "Representante de administración pública (regional/nacional)"
+              ]
+            },
+            {
+              tipo: "select",
+              label: "¿En qué ámbito de acción desarrolla principalmente su actividad?",
+              required: true,
+              options: ["Local", "Comarcal", "Regional", "Nacional"]
+            },
+            {
+              tipo: "select",
+              label: "¿En qué tipo de área reside?",
+              required: true,
+              options: ["Urbana", "Rural", "Mixta"]
+            },
+            {
+              tipo: "text",
+              label: "Región y municipio",
+              required: true
+            },
+            {
+              tipo: "multiple",
+              label: "¿Cuáles son los principales retos que enfrenta su territorio?",
+              required: true,
+              options: [
+                "Despoblación",
+                "Pérdida de biodiversidad",
+                "Escasez de empleo local",
+                "Baja conectividad tecnológica",
+                "Débil participación ciudadana"
+              ]
+            },
+            {
+              tipo: "multiple",
+              label: "¿Cuáles son las principales oportunidades de su territorio?",
+              required: true,
+              options: [
+                "Potencial de energías renovables",
+                "Turismo sostenible",
+                "Emprendimientos locales innovadores",
+                "Tradiciones culturales y patrimonio",
+                "Alianzas intersectoriales"
+              ]
+            }
+          ]
         }
       ];
 
