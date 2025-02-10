@@ -329,32 +329,55 @@ export class DatabaseStorage implements IStorage {
             // Sección 1: Información General
             {
               tipo: "select",
-              label: "Ubicación geográfica",
+              label: "1. Ubicación geográfica",
               required: true,
-              options: ["Zona rural", "Zona periurbana", "Zona urbana"]
+              options: [
+                "Zona rural",
+                "Zona periurbana",
+                "Zona urbana"
+              ]
             },
             {
               tipo: "select",
-              label: "Edad",
+              label: "2. Edad",
               required: true,
-              options: ["Menos de 18 años", "18-29 años", "30-45 años", "46-60 años", "Más de 60 años"]
+              options: [
+                "Menos de 18 años",
+                "18-29 años",
+                "30-45 años",
+                "46-60 años",
+                "Más de 60 años"
+              ]
             },
             {
               tipo: "select",
-              label: "Nivel educativo",
+              label: "3. Nivel educativo",
               required: true,
-              options: ["Sin estudios", "Educación primaria", "Educación secundaria", "Formación técnica o profesional", "Educación universitaria"]
+              options: [
+                "Sin estudios",
+                "Educación primaria",
+                "Educación secundaria",
+                "Formación técnica o profesional",
+                "Educación universitaria"
+              ]
             },
             {
               tipo: "select",
-              label: "Situación laboral",
+              label: "4. Situación laboral",
               required: true,
-              options: ["Desempleado/a", "Empleado/a", "Emprendedor/a", "Trabajador/a informal", "Estudiante", "Jubilado/a"]
+              options: [
+                "Desempleado/a",
+                "Empleado/a",
+                "Emprendedor/a",
+                "Trabajador/a informal",
+                "Estudiante",
+                "Jubilado/a"
+              ]
             },
             // Sección 2: Diagnóstico Territorial
             {
               tipo: "multiple",
-              label: "¿Cuáles considera que son los tres principales problemas de su comunidad?",
+              label: "5. ¿Cuáles considera que son los tres principales problemas de su comunidad? (Seleccione hasta 3 opciones)",
               required: true,
               options: [
                 "Falta de empleo",
@@ -364,55 +387,61 @@ export class DatabaseStorage implements IStorage {
                 "Problemas medioambientales",
                 "Escasa oferta cultural y recreativa",
                 "Baja participación ciudadana",
-                "Otro"
+                "Otro (especifique)"
               ]
             },
             {
               tipo: "rating",
-              label: "Calidad del Transporte público",
+              label: "6.a. Transporte público",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "Calidad de Salud",
+              label: "6.b. Salud",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "Calidad de Educación",
+              label: "6.c. Educación",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "Calidad de Internet y conectividad",
+              label: "6.d. Internet y conectividad",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "Calidad de Seguridad ciudadana",
+              label: "6.e. Seguridad ciudadana",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "select",
-              label: "¿Cómo calificaría el nivel de emprendimiento en su comunidad?",
+              label: "7. ¿Cómo calificaría el nivel de emprendimiento en su comunidad?",
               required: true,
-              options: ["Muy bajo", "Bajo", "Medio", "Alto", "Muy alto"]
+              options: [
+                "Muy bajo",
+                "Bajo",
+                "Medio",
+                "Alto",
+                "Muy alto"
+              ]
             },
             // Sección 3: Participación Ciudadana y Vinculación con el CIT
             {
               tipo: "select",
-              label: "¿Ha participado en iniciativas comunitarias o de desarrollo territorial?",
+              label: "8. ¿Ha participado en iniciativas comunitarias o de desarrollo territorial?",
               required: true,
               options: ["Sí", "No"]
             },
             {
               tipo: "multiple",
-              label: "Si respondió \"Sí\", indique en cuáles ha participado",
+              label: "9. Si respondió \"Sí\", indique en cuáles ha participado",
               required: false,
               options: [
                 "Cooperativas",
@@ -424,7 +453,7 @@ export class DatabaseStorage implements IStorage {
             },
             {
               tipo: "multiple",
-              label: "¿Le gustaría participar en actividades del CIT?",
+              label: "10. ¿Le gustaría participar en actividades del CIT? (Seleccione todas las opciones aplicables)",
               required: true,
               options: [
                 "Talleres de formación",
