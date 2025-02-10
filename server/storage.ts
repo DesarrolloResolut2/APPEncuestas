@@ -392,31 +392,31 @@ export class DatabaseStorage implements IStorage {
             },
             {
               tipo: "rating",
-              label: "6. ¿Cómo evalúa la calidad de los servicios públicos en su territorio? (1 = Muy deficiente, 5 = Excelente)\no Transporte público\n1 2 3 4 5",
+              label: "6. ¿Cómo evalúa la calidad de los servicios públicos en su territorio? (1 = Muy deficiente, 5 = Excelente)\no Transporte público 1 2 3 4 5",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "o Salud\n1 2 3 4 5",
+              label: "o Salud 1 2 3 4 5",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "o Educación\n1 2 3 4 5",
+              label: "o Educación 1 2 3 4 5",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "o Internet y conectividad\n1 2 3 4 5",
+              label: "o Internet y conectividad 1 2 3 4 5",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
             {
               tipo: "rating",
-              label: "o Seguridad ciudadana\n1 2 3 4 5",
+              label: "o Seguridad ciudadana 1 2 3 4 5",
               required: true,
               options: [1, 2, 3, 4, 5]
             },
