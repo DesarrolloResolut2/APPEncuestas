@@ -65,11 +65,21 @@ export default function Survey() {
           <h2 className="text-xl font-semibold mb-2">Encuestas Completadas</h2>
           {respondent?.surveys && respondent.surveys.length > 0 ? (
             <ul className="list-disc list-inside space-y-1">
-              {respondent.surveys.map((survey) => (
-                <li key={survey.id} className="text-muted-foreground">
-                  {surveyTypes?.find(type => type.id === survey.surveyTypeId)?.nombre} - {new Date(survey.fechaCreacion).toLocaleDateString()}
-                </li>
-              ))}
+              {respondent.surveys.map((survey) => {
+                const surveyType = surveyTypes?.find(type => type.id === survey.surveyTypeId);
+                return (
+                  <li key={survey.id} className="text-muted-foreground flex items-center justify-between">
+                    <span>{surveyType?.nombre} - {new Date(survey.fechaCreacion).toLocaleDateString()}</span>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => setLocation(`/survey-types/${survey.surveyTypeId}/edit`)}
+                    >
+                      Editar Preguntas
+                    </Button>
+                  </li>
+                );
+              })}
             </ul>
           ) : (
             <p className="text-muted-foreground">No hay encuestas completadas</p>
@@ -83,10 +93,9 @@ export default function Survey() {
         {surveyTypes?.map((type) => (
           <Card
             key={type.id}
-            className={`hover:shadow-lg transition-shadow cursor-pointer ${
+            className={`hover:shadow-lg transition-shadow ${
               completedSurveyTypes.includes(type.id) ? 'opacity-50' : ''
             }`}
-            onClick={() => setLocation(`/survey/${id}/${type.id}`)}
           >
             <CardHeader>
               <CardTitle className="flex justify-between items-center">
@@ -98,9 +107,20 @@ export default function Survey() {
             </CardHeader>
             <CardContent>
               <p className="mb-4">{type.descripcion}</p>
-              <Button disabled={completedSurveyTypes.includes(type.id)}>
-                {completedSurveyTypes.includes(type.id) ? 'Completada' : 'Seleccionar'}
-              </Button>
+              <div className="flex justify-between items-center">
+                <Button
+                  disabled={completedSurveyTypes.includes(type.id)}
+                  onClick={() => setLocation(`/survey/${id}/${type.id}`)}
+                >
+                  {completedSurveyTypes.includes(type.id) ? 'Completada' : 'Seleccionar'}
+                </Button>
+                <Button 
+                  variant="outline"
+                  onClick={() => setLocation(`/survey-types/${type.id}/edit`)}
+                >
+                  Editar Preguntas
+                </Button>
+              </div>
             </CardContent>
           </Card>
         ))}
