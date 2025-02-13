@@ -205,26 +205,46 @@
 //         },
 //         {
 //           nombre: "Sector Privado y Empresarial",
-//           descripcion: "Identificar oportunidades de innovación, evaluar los obstáculos para la sostenibilidad en el ámbito empresarial y potenciar la colaboración público-privada.",
+//           descripcion: "Identificar oportunidades de innovación, evaluar los obstáculos para la sostenibilidad en el ámbito empresarial y potenciar la colaboración público-privada en el ecosistema CIT.",
 //           campos: [
 //             {
 //               tipo: "text",
-//               label: "¿Cuáles son los sectores productivos más relevantes en su área?",
+//               label: "¿Cuáles son las actividades económicas principales en la zona y qué retos enfrentan (competitividad, innovación, burocracia)?",
 //               required: true
 //             },
 //             {
 //               tipo: "text",
-//               label: "¿En qué nivel se encuentra la adopción de soluciones digitales o tecnológicas en su sector?",
+//               label: "¿En qué grado están incorporadas herramientas digitales o procesos de automatización, y cómo impactan en la productividad?",
 //               required: true
 //             },
 //             {
 //               tipo: "text",
-//               label: "¿Qué prácticas relacionadas con la eficiencia de recursos, energías renovables o economía circular están integrando?",
+//               label: "¿Qué prácticas sostenibles se están implementando (eficiencia energética, reciclaje, energías renovables) y qué obstáculos persisten?",
 //               required: true
 //             },
 //             {
 //               tipo: "text",
-//               label: "¿Cómo se promueve la participación de mujeres y jóvenes en puestos de liderazgo?",
+//               label: "¿Existen políticas o programas de formación y desarrollo que promuevan la equidad de género y la participación de jóvenes en el ámbito empresarial?",
+//               required: true
+//             },
+//             {
+//               tipo: "text",
+//               label: "¿Cuáles son las dificultades (falta de financiamiento, trámites complejos, carencia de formación especializada) para expandirse o innovar?",
+//               required: true
+//             },
+//             {
+//               tipo: "text",
+//               label: "¿Qué formas de colaboración con la administración se consideran más efectivas para impulsar la competitividad local?",
+//               required: true
+//             },
+//             {
+//               tipo: "text",
+//               label: "¿Qué tipos de apoyo (técnico, financiero, formativo) serían más útiles para fortalecer el tejido empresarial?",
+//               required: true
+//             },
+//             {
+//               tipo: "text",
+//               label: "¿En qué ámbitos (transferencia tecnológica, networking, investigación aplicada) podría la red CIT aportar mayor valor a las empresas?",
 //               required: true
 //             }
 //           ]
@@ -877,7 +897,7 @@ export class DatabaseStorage implements IStorage {
             {
               tipo: "text",
               label:
-                "¿Cuáles son los principales retos que afronta su localidad o región en materia de desarrollo territorial?",
+                "¿Cuáles son los principales retos que afronta su localidad o región en materia dedesarrollo territorial?",
               required: true,
             },
             {
@@ -909,30 +929,54 @@ export class DatabaseStorage implements IStorage {
         {
           nombre: "Sector Privado y Empresarial",
           descripcion:
-            "Identificar oportunidades de innovación, evaluar los obstáculos para la sostenibilidad en el ámbito empresarial y potenciar la colaboración público-privada.",
+            "Identificar oportunidades de innovación, evaluar los obstáculos para la sostenibilidad en el ámbito empresarial y potenciar la colaboración público-privada en el ecosistema CIT.",
           campos: [
             {
               tipo: "text",
               label:
-                "¿Cuáles son los sectores productivos más relevantes en su área?",
+                "¿Cuáles son las actividades económicas principales en la zona y qué retos enfrentan (competitividad, innovación, burocracia)?",
               required: true,
             },
             {
               tipo: "text",
               label:
-                "¿En qué nivel se encuentra la adopción de soluciones digitales o tecnológicas en su sector?",
+                "¿En qué grado están incorporadas herramientas digitales o procesos de automatización, y cómo impactan en la productividad?",
               required: true,
             },
             {
               tipo: "text",
               label:
-                "¿Qué prácticas relacionadas con la eficiencia de recursos, energías renovables o economía circular están integrando?",
+                "¿Qué prácticas sostenibles se están implementando (eficiencia energética, reciclaje, energías renovables) y qué obstáculos persisten?",
               required: true,
             },
             {
               tipo: "text",
               label:
-                "¿Cómo se promueve la participación de mujeres y jóvenes en puestos de liderazgo?",
+                "¿Existen políticas o programas de formación y desarrollo que promuevan la equidad de género y la participación de jóvenes en el ámbito empresarial?",
+              required: true,
+            },
+            {
+              tipo: "text",
+              label:
+                "¿Cuáles son las dificultades (falta de financiamiento, trámites complejos, carencia de formación especializada) para expandirse o innovar?",
+              required: true,
+            },
+            {
+              tipo: "text",
+              label:
+                "¿Qué formas de colaboración con la administración se consideran más efectivas para impulsar la competitividad local?",
+              required: true,
+            },
+            {
+              tipo: "text",
+              label:
+                "¿Qué tipos de apoyo (técnico, financiero, formativo) serían más útiles para fortalecer el tejido empresarial?",
+              required: true,
+            },
+            {
+              tipo: "text",
+              label:
+                "¿En qué ámbitos (transferencia tecnológica, networking, investigación aplicada) podría la red CIT aportar mayor valor a las empresas?",
               required: true,
             },
           ],
@@ -1053,7 +1097,6 @@ export class DatabaseStorage implements IStorage {
           descripcion:
             "Evaluar el ecosistema productivo, las necesidades de innovación y la disposición a colaborar con los CIT.",
           campos: [
-            // Sección 1: Información General
             {
               tipo: "select",
               label: "Ubicación de la empresa/cooperativa",
@@ -1084,7 +1127,6 @@ export class DatabaseStorage implements IStorage {
                 "Gran empresa (+250 empleados)",
               ],
             },
-            // Sección 2: Diagnóstico del Ecosistema Productivo
             {
               tipo: "multiple",
               label:
@@ -1121,7 +1163,6 @@ export class DatabaseStorage implements IStorage {
                 "Digitalización",
               ],
             },
-            // Sección 3: Relación con el CIT
             {
               tipo: "select",
               label:
