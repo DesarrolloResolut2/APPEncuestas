@@ -66,23 +66,11 @@ export async function generateSurveyDoc(
             }),
           ],
         }),
-        new Paragraph({
-          children: [new TextRun({ text: "\n" })],
-        }),
-        // Información personal
+        new Paragraph({ children: [new TextRun({ text: "\n" })] }),
         new Paragraph({
           children: [
             new TextRun({
-              text: "Datos Personales",
-              bold: true,
-              size: 28,
-            }),
-          ],
-        }),
-        new Paragraph({
-          children: [
-            new TextRun({
-              text: `Nombre completo: ${respondent.nombre} ${respondent.apellidos}`,
+              text: `Nombre: ${respondent.nombre} ${respondent.apellidos}`,
               size: 24,
             }),
           ],
@@ -92,42 +80,6 @@ export async function generateSurveyDoc(
             new TextRun({
               text: `Cargo: ${respondent.cargo}`,
               size: 24,
-            }),
-          ],
-        }),
-        // Información de contacto
-        new Paragraph({
-          children: [
-            new TextRun({
-              text: "Información de Contacto",
-              bold: true,
-              size: 28,
-            }),
-          ],
-        }),
-        new Paragraph({
-          children: [
-            new TextRun({
-              text: `Email: ${respondent.email}`,
-              size: 24,
-            }),
-          ],
-        }),
-        new Paragraph({
-          children: [
-            new TextRun({
-              text: `Teléfono: ${respondent.telefono}`,
-              size: 24,
-            }),
-          ],
-        }),
-        // Información organizacional
-        new Paragraph({
-          children: [
-            new TextRun({
-              text: "Información Organizacional",
-              bold: true,
-              size: 28,
             }),
           ],
         }),
@@ -148,8 +100,22 @@ export async function generateSurveyDoc(
           ],
         }),
         new Paragraph({
-          children: [new TextRun({ text: "\n" })],
+          children: [
+            new TextRun({
+              text: `Email: ${respondent.email}`,
+              size: 24,
+            }),
+          ],
         }),
+        new Paragraph({
+          children: [
+            new TextRun({
+              text: `Teléfono: ${respondent.telefono}`,
+              size: 24,
+            }),
+          ],
+        }),
+        new Paragraph({ children: [new TextRun({ text: "\n" })] }),
         new Paragraph({
           children: [
             new TextRun({
@@ -159,9 +125,7 @@ export async function generateSurveyDoc(
             }),
           ],
         }),
-        new Paragraph({
-          children: [new TextRun({ text: "\n" })],
-        }),
+        new Paragraph({ children: [new TextRun({ text: "\n" })] }),
         ...surveys.flatMap((survey) => {
           const surveyType = surveyTypes.find(t => t.id === survey.surveyTypeId);
           if (!surveyType) return [];
@@ -196,9 +160,7 @@ export async function generateSurveyDoc(
                 }),
               ],
             }),
-            new Paragraph({
-              children: [new TextRun({ text: "\n" })],
-            }),
+            new Paragraph({ children: [new TextRun({ text: "\n" })] }),
           ];
 
           if (isBFISurvey) {
@@ -232,9 +194,7 @@ export async function generateSurveyDoc(
                     }),
                   ],
                 }),
-                new Paragraph({
-                  children: [new TextRun({ text: "\n" })],
-                }),
+                new Paragraph({ children: [new TextRun({ text: "\n" })] }),
               ]),
               new Paragraph({
                 children: [
@@ -268,9 +228,7 @@ export async function generateSurveyDoc(
                     }),
                   ],
                 }),
-                new Paragraph({
-                  children: [new TextRun({ text: "\n" })],
-                }),
+                new Paragraph({ children: [new TextRun({ text: "\n" })] }),
               ]).flat(),
               new Paragraph({
                 children: [
