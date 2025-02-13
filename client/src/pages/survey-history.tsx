@@ -115,7 +115,7 @@ export default function SurveyHistory() {
                     {respondent.nombre} {respondent.apellidos}
                   </h2>
                   <p className="text-muted-foreground">
-                    {respondent.organizacion} - {respondent.trabajo}
+                    {respondent.organizacion} - {respondent.cargo}
                   </p>
                 </div>
                 <div className="flex gap-2">
