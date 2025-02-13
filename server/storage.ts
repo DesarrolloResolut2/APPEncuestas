@@ -309,58 +309,49 @@ export class DatabaseStorage implements IStorage {
         },
         {
           nombre: "Organizaciones de Conocimiento (Universidades, Centros de Investigación)",
-          descripcion:
-            "Analizar cómo la academia y la investigación aportan al desarrollo territorial mediante la generación y transferencia de conocimiento, y cómo pueden colaborar de forma más efectiva con el CIT.",
+          descripcion: "Analizar cómo la academia y la investigación aportan al desarrollo territorial mediante la generación y transferencia de conocimiento, y cómo pueden colaborar de forma más efectiva con el CIT.",
           campos: [
             {
               tipo: "text",
-              label:
-                "¿Qué áreas (sostenibilidad, tecnología, salud, agroecología, etc.) se abordan con potencial de transformar el entorno regional?",
-              required: true,
+              label: "¿Qué áreas (sostenibilidad, tecnología, salud, agroecología, etc.) se abordan con potencial de transformar el entorno regional?",
+              required: true
             },
             {
               tipo: "text",
-              label:
-                "¿Cómo se trasladan los hallazgos de la investigación a la práctica (sector público, privado o social) y qué frenos existen en este proceso?",
-              required: true,
+              label: "¿Cómo se trasladan los hallazgos de la investigación a la práctica (sector público, privado o social) y qué frenos existen en este proceso?",
+              required: true
             },
             {
               tipo: "text",
-              label:
-                "¿Podría mencionar iniciativas concretas que hayan tenido un efecto destacado en el desarrollo territorial?",
-              required: true,
+              label: "¿Podría mencionar iniciativas concretas que hayan tenido un efecto destacado en el desarrollo territorial?",
+              required: true
             },
             {
               tipo: "text",
-              label:
-                "¿De qué manera se fomenta la participación de mujeres y jóvenes en los proyectos de investigación y desarrollo?",
-              required: true,
+              label: "¿De qué manera se fomenta la participación de mujeres y jóvenes en los proyectos de investigación y desarrollo?",
+              required: true
             },
             {
               tipo: "text",
-              label:
-                "¿Qué oportunidades brindan las tecnologías emergentes (IA, big data, biotecnología) para abordar problemáticas locales?",
-              required: true,
+              label: "¿Qué oportunidades brindan las tecnologías emergentes (IA, big data, biotecnología) para abordar problemáticas locales?",
+              required: true
             },
             {
               tipo: "text",
-              label:
-                "¿Qué dificulta la relación con empresas, administraciones o sociedad civil (falta de recursos, cultura de innovación, normativa)?",
-              required: true,
+              label: "¿Qué dificulta la relación con empresas, administraciones o sociedad civil (falta de recursos, cultura de innovación, normativa)?",
+              required: true
             },
             {
               tipo: "text",
-              label:
-                "¿De qué forma podría la red CIT actuar como puente para catalizar la innovación y la transferencia de conocimiento?",
-              required: true,
+              label: "¿De qué forma podría la red CIT actuar como puente para catalizar la innovación y la transferencia de conocimiento?",
+              required: true
             },
             {
               tipo: "text",
-              label:
-                "¿Qué proyectos o programas de investigación aplicada podrían impulsarse en alianza con la red CIT, y con qué objetivos concretos?",
-              required: true,
-            },
-          ],
+              label: "¿Qué proyectos o programas de investigación aplicada podrían impulsarse en alianza con la red CIT, y con qué objetivos concretos?",
+              required: true
+            }
+          ]
         },
         {
           nombre: "Sociedad Civil y Tercer Sector",
