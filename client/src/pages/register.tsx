@@ -26,7 +26,8 @@ export default function Register() {
     defaultValues: {
       nombre: "",
       apellidos: "",
-      trabajo: "",
+      cargo: "",
+      provincia: "",
       organizacion: "",
       email: "",
       telefono: "",
@@ -99,10 +100,10 @@ export default function Register() {
             <div className="grid md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
-                name="trabajo"
+                name="cargo"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Trabajo</FormLabel>
+                    <FormLabel>Cargo</FormLabel>
                     <FormControl>
                       <Input {...field} />
                     </FormControl>
@@ -110,6 +111,22 @@ export default function Register() {
                   </FormItem>
                 )}
               />
+              <FormField
+                control={form.control}
+                name="provincia"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Provincia</FormLabel>
+                    <FormControl>
+                      <Input {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="organizacion"
@@ -123,9 +140,6 @@ export default function Register() {
                   </FormItem>
                 )}
               />
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="email"
@@ -139,20 +153,21 @@ export default function Register() {
                   </FormItem>
                 )}
               />
-              <FormField
-                control={form.control}
-                name="telefono"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Teléfono</FormLabel>
-                    <FormControl>
-                      <Input {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
             </div>
+
+            <FormField
+              control={form.control}
+              name="telefono"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Teléfono</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
             <Button
               type="submit"

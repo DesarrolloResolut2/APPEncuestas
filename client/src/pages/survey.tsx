@@ -56,7 +56,8 @@ export default function Survey() {
         <h1 className="text-2xl font-bold mb-2">Perfil del Encuestado</h1>
         <div className="mb-6">
           <p className="text-lg">{respondent?.nombre} {respondent?.apellidos}</p>
-          <p className="text-muted-foreground">{respondent?.organizacion} - {respondent?.trabajo}</p>
+          <p className="text-muted-foreground">{respondent?.organizacion} - {respondent?.cargo}</p>
+          <p className="text-sm text-muted-foreground">Provincia: {respondent?.provincia}</p>
           <p className="text-sm text-muted-foreground">Email: {respondent?.email}</p>
           <p className="text-sm text-muted-foreground">Teléfono: {respondent?.telefono}</p>
         </div>
