@@ -6,9 +6,8 @@ export const respondents = pgTable("respondents", {
   id: serial("id").primaryKey(),
   nombre: text("nombre").notNull(),
   apellidos: text("apellidos").notNull(),
-  cargo: text("cargo").notNull(),
+  trabajo: text("trabajo").notNull(),
   organizacion: text("organizacion").notNull(),
-  provincia: text("provincia").notNull(),
   email: text("email").notNull(),
   telefono: text("telefono").notNull(),
 });
